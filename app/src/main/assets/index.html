@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c4a30">
+<title>التقويم الهجري والميلادي</title>
+<meta name="claude:search" content="تقويم سعودي يعرض التاريخ الهجري (أم القرى) والميلادي معاً، مع الإجازات الرسمية والإجازات المدرسية والمناسبات، مع تفاصيل اليوم عند لمسه وتحديث الإجازات المدرسية لكل عام في المملكة العربية السعودية ومحوّل تاريخ بين الهجري والميلادي. Saudi Hijri and Gregorian calendar app with official holidays, countdown and a date converter. بطاقة بتبويبات ووضع نهاري وليلي على خلفية خضراء بزخرفة هندسية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#0c4a30,#06150e);--card:light-dark(#ffffff,#0f2119);--ink:light-dark(#10241a,#e6efe9);--mute:light-dark(#6b7c72,#93a89b);--g:light-dark(#0a7a46,#35b97a);--gs:light-dark(#e9f4ee,#16301f);--line:light-dark(#e3ebe6,#1f3a2b);--gold:light-dark(#b38a1e,#dcb75a);--golds:light-dark(#fbf4e0,#2b2412);--b:light-dark(#2563c9,#7aa7f0);--bs:light-dark(#e8f0fc,#14233d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--page) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.08'%3E%3Crect x='22' y='22' width='28' height='28'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3Ccircle cx='36' cy='36' r='6'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:16px/1.55 "Readex Pro","IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;padding:clamp(12px,3vw,32px) max(12px,3vw)}
+#app{max-width:860px;margin:0 auto;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 20px 50px #0004}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border:0;background:var(--gs);border-radius:12px;padding:0 14px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,input{min-height:46px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;width:100%}
+
+header{position:relative;padding:20px 22px 16px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+#tH{font-size:23px;font-weight:600;line-height:1.3;margin:0}
+#tG{color:var(--mute);font-size:14px}
+#hx{display:grid;gap:8px}
+#next,#nextS{display:flex;align-items:center;gap:12px;background:var(--golds);border-radius:14px;padding:8px 14px 8px 10px}
+#nextS{background:var(--bs)}
+#next b,#nextS b{font-size:22px;color:var(--gold);line-height:1}
+#next div,#nextS div{font-size:14px;line-height:1.35}
+#nextS b{color:var(--b)}
+#next b i,#nextS b i{font-style:normal;font-size:13px;font-weight:500}
+#next strong,#nextS strong{font-weight:600}
+#next small,#nextS small{color:var(--mute);font-size:13px;display:block}
+
+nav{display:flex;gap:6px;padding:12px 22px 0}
+nav button{flex:1;max-width:160px;background:none;border-radius:10px;color:var(--mute);font-weight:500}
+nav button[aria-selected=true]{background:var(--g);color:#fff}
+.p{padding:14px 22px 22px}
+.p[hidden]{display:none}
+
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-bottom:12px}
+.bar h2{font-size:19px;margin:0;font-weight:600;line-height:1.3}
+.bar .sub{color:var(--mute);font-size:13px}
+.nv{display:flex;gap:6px}
+.bar .seg{grid-column:1/-1;justify-self:start}
+.cb .seg{grid-column:1}.cb #today{grid-column:2}
+.seg button{white-space:nowrap;padding:0 18px}
+.bar .sub{text-wrap:balance}
+.ic{width:44px;padding:0;font-size:18px}
+.seg{display:flex;background:var(--gs);border-radius:12px;padding:3px}
+.seg button{background:none;min-height:38px;border-radius:9px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 4px #0002;font-weight:600}
+
+#grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{display:grid;place-items:center;height:30px;border-radius:8px;font-size:13px;font-weight:600;color:var(--mute);background:var(--gs);white-space:nowrap;overflow:hidden;letter-spacing:0}
+.wd.we{color:var(--g);background:light-dark(#dcefe3,#173a27)}
+.c{min-height:54px;background:none;border-radius:12px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border:2px solid transparent;width:100%}
+.c:hover{background:var(--gs)}
+.c .a{font-size:18px;font-weight:600;line-height:1.2}
+.c .b{font-size:13px;color:var(--mute);line-height:1.2;white-space:nowrap}
+.c.we .a{color:var(--g)}
+.c.off{background:var(--g)}.c.off .a,.c.off .b{color:#fff}
+.c.occ{background:var(--golds)}.c.occ .a{color:var(--gold)}
+.c.sch{background:var(--bs)}.c.sch .a{color:var(--b)}
+.c.now{border-color:var(--gold)}
+.c.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.c.x{visibility:hidden}
+#mev{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+#mev li{display:flex;gap:10px;align-items:center;font-size:15px}
+#mev i,.dot{width:10px;height:10px;border-radius:50%;background:var(--g);flex:none}
+#mev i.o,.dot.o{background:var(--gold)}#mev i.s,.dot.s{background:var(--b)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:10px}.key span{display:flex;align-items:center;gap:6px}
+#mev span{color:var(--mute);margin-inline-start:auto;font-size:14px}
+
+#conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+#conv label{font-size:14px;color:var(--mute);display:block;margin-bottom:6px}
+.row3{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr) minmax(0,1fr);gap:6px}
+#out{grid-column:1/-1;background:var(--gs);border-radius:16px;padding:18px;display:grid;gap:2px;text-align:center}
+#out .w{color:var(--mute)}
+#out .k{font-size:22px;font-weight:600;color:var(--g);line-height:1.25}
+#out .k2{font-size:17px;font-weight:500}
+#out .ev{color:var(--gold);font-weight:600}
+#out .r{color:var(--mute);font-size:14px}
+.sw{grid-column:1/-1;display:flex;gap:8px}
+.sw button{flex:1}
+
+#list{display:grid}
+.h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.h:last-child{border:0}
+.h .n{font-weight:600}
+.h .n em{font-style:normal;font-weight:400;font-size:13px;color:var(--mute);margin-inline-start:6px}
+.h .d{grid-column:2;color:var(--mute);font-size:14px}
+.h .r{grid-row:1/3;grid-column:3;font-size:14px;font-weight:600;color:var(--gold);text-align:end}
+.h.past{opacity:.5}.h.past .r{color:var(--mute)}
+details{margin-top:12px;font-size:14px;color:var(--mute)}
+summary{cursor:pointer;min-height:32px}
+details p{margin:4px 0}
+
+/* raised look */
+:root{--hi:light-dark(#ffffffcc,#ffffff1a);--lo:light-dark(#0000001a,#00000066);--drop:light-dark(#0b3a2414,#00000059)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{background:linear-gradient(180deg,light-dark(#ffffff,#1b3528),var(--gs));border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),inset 0 -2px 0 var(--lo),0 3px 8px var(--drop);transition:transform .12s,box-shadow .12s}
+button:hover{filter:brightness(1.03)}
+button:active{transform:translateY(1px);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 var(--lo),0 1px 3px var(--drop)}
+.ic{display:grid;place-items:center;color:var(--g)}
+nav button{display:flex;align-items:center;justify-content:center;gap:6px;background:none;border-color:transparent;box-shadow:none}
+nav button[aria-selected=true]{background:linear-gradient(180deg,#14995a,#0a7a46);border-color:#06663a;color:#fff;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -3px 0 #00000030,0 4px 12px #0a7a4655}
+.seg{box-shadow:inset 0 2px 4px var(--drop);border:1px solid var(--line)}
+.seg button{border-color:transparent;box-shadow:none;background:none}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,light-dark(#fff,#24402f),var(--card));border-color:var(--line);box-shadow:inset 0 1px 0 var(--hi),0 2px 6px var(--drop);color:var(--g)}
+#app{box-shadow:0 2px 0 #ffffff10 inset,0 24px 60px #00000055,0 4px 14px #00000030}
+#next,#nextS{border:1px solid light-dark(#efe2b8,#3d331a);background:linear-gradient(160deg,light-dark(#fffaf0,#332a14),var(--golds));box-shadow:inset 0 1px 0 var(--hi),inset 0 -2px 0 var(--lo),0 4px 12px var(--drop)}
+#nextS{border-color:light-dark(#cfdcf5,#24385a);background:linear-gradient(160deg,light-dark(#f6f9ff,#1a2c4b),var(--bs))}
+.c{background:linear-gradient(180deg,light-dark(#ffffff,#163024),light-dark(#f3f7f4,#112519));border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--hi),inset 0 -2px 0 var(--lo),0 2px 5px var(--drop)}
+.c:hover{background:linear-gradient(180deg,light-dark(#fff,#1b3a2b),var(--gs))}
+.c:active{transform:translateY(1px)}
+.c.off{background:linear-gradient(180deg,#1ba463,#0a7a46);border-color:#06663a;box-shadow:inset 0 1px 0 #ffffff45,inset 0 -3px 0 #00000030,0 3px 8px #0a7a4650}
+.c.sch{background:linear-gradient(180deg,light-dark(#f3f7ff,#203a66),var(--bs));border-color:light-dark(#c9d8f4,#2c4776)}
+.c.occ{background:linear-gradient(180deg,light-dark(#fffaf0,#3a3017),var(--golds));border-color:light-dark(#eadba9,#4a3d1c)}
+.c.now{border:2px solid var(--gold);box-shadow:inset 0 1px 0 var(--hi),0 0 0 3px light-dark(#b38a1e33,#dcb75a33),0 3px 8px var(--drop)}
+.c.sel{box-shadow:inset 0 0 0 2px var(--ink),0 3px 8px var(--drop)}
+.c.x{box-shadow:none;border:0;background:none}
+.dot,#mev i{width:12px;height:12px;border-radius:4px;background:linear-gradient(180deg,#1ba463,#0a7a46);box-shadow:inset 0 1px 0 #ffffff55,0 1px 3px var(--drop)}
+#mev i.o,.dot.o{background:linear-gradient(180deg,#d9ae3c,#b38a1e)}
+#mev i.s,.dot.s{background:linear-gradient(180deg,#4a86e8,#2563c9)}
+#out{border:1px solid var(--line);box-shadow:inset 0 2px 6px var(--drop)}
+select,input{box-shadow:inset 0 2px 4px var(--drop)}
+@media(prefers-reduced-motion:reduce){button,.c{transition:none}}
+
+#tH,.bar h2,#out .k{font-family:"Noto Kufi Arabic","Readex Pro",Tahoma,sans-serif;font-weight:700;letter-spacing:0}
+#tH{line-height:1.5}.bar h2{line-height:1.5}
+#det{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px;background:linear-gradient(180deg,light-dark(#fff,#163024),var(--card));box-shadow:inset 0 1px 0 var(--hi),0 3px 10px var(--drop)}
+#det .k{font-size:17px;display:block;line-height:1.5}
+#det .gg{color:var(--mute);font-size:14px}
+#det .tg{display:flex;flex-wrap:wrap;gap:6px}
+#det .tg span{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--gs);color:var(--g);font-weight:600}
+#det .tg span.s{background:var(--bs);color:var(--b)}#det .tg span.o{background:var(--golds);color:var(--gold)}
+#det .tg span.n{background:none;color:var(--mute);font-weight:400;padding:0}
+#det .rr{font-size:14px;color:var(--gold);font-weight:600}
+#miss{color:var(--mute);font-size:14px;background:var(--gs);border-radius:12px;padding:10px 12px}
+#ed{margin-top:14px;color:var(--ink)}
+#ed summary{font-weight:600;color:var(--g)}
+#ed p{color:var(--mute)}
+#edf{display:grid;gap:8px;margin:8px 0}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.r2 label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+#eMsg{font-size:14px;color:var(--gold);min-height:1em}
+#eL{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+#eL li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;border-bottom:1px solid var(--line);padding:6px 0}
+#eL small{display:block;color:var(--mute);font-size:13px}
+#eL button{min-height:38px;font-size:14px;color:#c0392b}
+#th{position:absolute;top:14px;left:14px;width:40px;min-height:40px;border-radius:12px;color:var(--gold)}
+header>div:first-of-type{padding-inline-end:52px}
+#th .sun{display:none}
+:root[data-theme=dark] #th .sun{display:block}:root[data-theme=dark] #th .moon{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #th .sun{display:block}:root:not([data-theme=light]) #th .moon{display:none}}
+nav .sh{display:none}
+@media(max-width:600px){.wd{font-size:clamp(9px,2.75vw,13px)!important;font-weight:500;letter-spacing:-.2px;overflow:visible}}
+@media(max-width:600px){
+body{padding:10px 8px}
+#app{border-radius:18px}
+header{padding:16px 14px 12px;display:grid;gap:10px}
+#tH{font-size:17px;white-space:nowrap}#tG{font-size:13px}
+header{gap:8px!important;padding-bottom:10px!important;grid-template-columns:minmax(0,1fr)}
+#hx{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+#next,#nextS{padding:6px 10px;gap:0;flex-direction:column-reverse;align-items:flex-start;border-radius:12px}
+#next b,#nextS b{font-size:15px;white-space:nowrap;flex:none;line-height:1.3}#next b i,#nextS b i{font-size:12px}
+#next div,#nextS div{font-size:13px;line-height:1.35;width:100%}
+#next small,#nextS small{display:none}
+nav{padding:10px 14px 0;gap:4px}
+nav button{max-width:none;padding:0 6px;font-size:14px;gap:4px}nav svg{width:18px;height:18px}nav .lg{display:none}nav .sh{display:inline}
+.p{padding:12px 14px 16px}
+.bar h2{font-size:17px}
+.bar .seg{justify-self:stretch}.bar .seg button{flex:1;padding:0 8px}
+.ic{width:40px}#today{padding:0 12px}
+#conv{grid-template-columns:minmax(0,1fr);gap:12px}
+#grid{gap:4px}
+.c{min-height:46px;border-radius:10px}.c .a{font-size:15px}
+.wd{font-size:13px;height:26px;background:none!important;border-bottom:2px solid var(--line);border-radius:0}.wd.we{border-color:var(--g)}
+#mev li{font-size:14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}#mev span{font-size:13px}
+.h{grid-template-columns:auto minmax(0,1fr);padding:10px 2px}
+.h .n em{display:block;margin:0}
+.h .r{grid-row:auto;grid-column:2;text-align:start}
+.h .d>span{display:block}.h .d .sep{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <button id="th" class="ic" aria-label="الوضع الليلي" title="الوضع النهاري / الليلي"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <div><h1 id="tH">—</h1><div id="tG"></div></div>
+  <div id="hx"><div id="next"></div><div id="nextS"></div></div>
+</header>
+<nav role="tablist">
+  <button role="tab" id="t-cal" aria-selected="true" data-p="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>التقويم</button>
+  <button role="tab" id="t-conv" aria-selected="false" data-p="conv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg><span class="lg">تحويل التاريخ</span><span class="sh">التحويل</span></button>
+  <button role="tab" id="t-hol" aria-selected="false" data-p="hol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3.5a8.5 8.5 0 1 0 4.5 13.6A7 7 0 0 1 16 3.5z"/><path d="M17.5 8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="currentColor" stroke="none"/></svg>الإجازات</button>
+</nav>
+
+<section class="p" id="p-cal">
+  <div class="bar cb">
+    <div><h2 id="mt">—</h2><div class="sub" id="ms"></div></div>
+    <div class="nv">
+      <button class="ic" id="prev" aria-label="الشهر السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="ic" id="nextM" aria-label="الشهر التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    </div>
+    <div class="seg" role="group" aria-label="نوع التقويم">
+      <button id="mG" aria-pressed="true">ميلادي</button>
+      <button id="mH" aria-pressed="false">هجري</button>
+    </div>
+    <button id="today">اليوم</button>
+  </div>
+  <div id="grid"></div>
+  <div id="det" aria-live="polite"></div>
+  <div class="key"><span><i class="dot"></i>إجازة رسمية</span><span><i class="dot s"></i>إجازة مدرسية</span><span><i class="dot o"></i>مناسبة</span></div>
+  <ul id="mev"></ul>
+</section>
+
+<section class="p" id="p-conv" hidden>
+  <div id="conv">
+    <div>
+      <label for="gIn">التاريخ الميلادي</label>
+      <input type="date" id="gIn" min="1931-01-01" max="2076-12-31">
+    </div>
+    <div>
+      <label>التاريخ الهجري (أم القرى)</label>
+      <div class="row3">
+        <select id="hD" aria-label="اليوم الهجري"></select>
+        <select id="hM" aria-label="الشهر الهجري"></select>
+        <input id="hY" type="number" inputmode="numeric" min="1350" max="1500" aria-label="السنة الهجرية">
+      </div>
+    </div>
+    <div id="out"></div>
+    <div class="sw">
+      <button id="show">عرضه في التقويم</button>
+      <button id="copy">نسخ التاريخ</button>
+    </div>
+  </div>
+</section>
+
+<section class="p" id="p-hol" hidden>
+  <div class="bar">
+    <h2 id="ht">الإجازات والمناسبات</h2>
+    <div class="nv">
+      <button class="ic" id="yp" aria-label="السنة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="ic" id="yn" aria-label="السنة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    </div>
+    <div class="seg" role="group" aria-label="تصفية">
+      <button data-f="all" aria-pressed="true">الكل</button>
+      <button data-f="off" aria-pressed="false">رسمية</button>
+      <button data-f="sch" aria-pressed="false">مدرسية</button>
+    </div>
+  </div>
+  <div id="list"></div>
+  <p id="miss" hidden></p>
+  <details id="ed" hidden>
+    <summary>تحديث الإجازات المدرسية</summary>
+    <p>عند صدور التقويم الدراسي الجديد من وزارة التعليم أضف إجازاته هنا، فتظهر في التقويم لكل من يفتح التطبيق.</p>
+    <form id="edf">
+      <input id="eN" maxlength="60" placeholder="اسم الإجازة، مثل: إجازة الخريف" required aria-label="اسم الإجازة">
+      <div class="r2"><label>من<input type="date" id="eS" required></label><label>إلى<input type="date" id="eE" required></label></div>
+      <div class="r2"><select id="eT" aria-label="النوع"><option value="1">إجازة</option><option value="0">موعد دراسي (ليس إجازة)</option></select><input id="eNo" maxlength="120" placeholder="ملاحظة (اختياري)" aria-label="ملاحظة"></div>
+      <button type="submit" id="eAdd">إضافة</button>
+    </form>
+    <div id="eMsg" role="status"></div>
+    <ul id="eL"></ul>
+  </details>
+  <details>
+    <summary>ملاحظات عن التواريخ</summary>
+    <p>تواريخ العيدين محسوبة وفق تقويم أم القرى، والتاريخ المعتمد يُعلن رسمياً بعد تحرّي رؤية الهلال وقد يختلف بيوم.</p>
+    <p>مدة إجازة العيدين الرسمية حسب نظام العمل للقطاع الخاص (٤ أيام لكل عيد). إجازة القطاع الحكومي أطول وتُحدَّد بقرار سنوي.</p>
+    <p>الإجازات المدرسية للعام الدراسي 1448هـ (2026–2027م) حسب التقويم الدراسي المنشور لمعظم المناطق، وتُحسب من أول يوم إجازة إلى آخر يوم قبل العودة. الإجازات الإضافية وبعض المواعيد تختلف في مكة المكرمة والمدينة المنورة وجدة والطائف؛ راجع وزارة التعليم أو إدارة التعليم في منطقتك قبل الاعتماد عليها.</p>
+    <p>إذا وافق يوم التأسيس أو اليوم الوطني يوم جمعة يُعوَّض بالخميس قبله، وإذا وافق يوم سبت يُعوَّض بالأحد بعده.</p>
+  </details>
+</section>
+</div>
+
+<script>
+{
+const DAY=864e5;
+const HM=['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى','جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+const GM=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const $=id=>document.getElementById(id);
+
+let cal='islamic-umalqura';
+const mk=c=>new Intl.DateTimeFormat('en-u-ca-'+c+'-nu-latn',{timeZone:'UTC',year:'numeric',month:'numeric',day:'numeric'});
+let fmt=mk(cal);
+if(!/umalqura/.test(fmt.resolvedOptions().calendar)){cal='islamic-civil';fmt=mk(cal)}
+
+const hc=new Map();
+const toH=t=>{let r=hc.get(t);if(r)return r;const p={};for(const x of fmt.formatToParts(new Date(t)))p[x.type]=x.value;r={y:parseInt(p.year),m:+p.month,d:+p.day};hc.set(t,r);return r};
+const hToG=(y,m,d)=>{
+  let t=Date.UTC(622,6,16)+Math.round((y-1)*354.36667+(m-1)*29.5306+(d-1))*DAY;
+  for(let i=0;i<10;i++){const h=toH(t);const diff=Math.round(((y-h.y)*12+(m-h.m))*29.5306+(d-h.d));if(!diff)return t;t+=diff*DAY}
+  return null;
+};
+const hLen=(y,m)=>{const t=hToG(y,m,30);return t&&toH(t).m===m?30:29};
+const gU=(y,m,d)=>Date.UTC(y,m,d);
+const gP=t=>{const x=new Date(t);return {y:x.getUTCFullYear(),m:x.getUTCMonth(),d:x.getUTCDate(),w:x.getUTCDay()}};
+const hN=m=>`${HM[m-1]} (${m})`,gN=m=>`${GM[m]} (${m+1})`;
+const hStr=t=>{const h=toH(t);return `${h.d} ${hN(h.m)} ${h.y}هـ`};
+const gStr=t=>{const g=gP(t);return `${g.d} ${gN(g.m)} ${g.y}م`};
+const nw=new Date();const TODAY=gU(nw.getFullYear(),nw.getMonth(),nw.getDate());
+
+const BUILTIN=[
+ ['بداية العام الدراسي',[2026,7,23],[2026,7,23],0,''],
+ ['إجازة إضافية',[2026,9,25],[2026,9,25],1,'معظم المناطق'],
+ ['إجازة الخريف',[2026,10,20],[2026,10,28],1,'العودة الإثنين 30 نوفمبر في المناطق التي فيها إجازة إضافية'],
+ ['إجازة إضافية',[2026,10,29],[2026,10,29],1,'معظم المناطق'],
+ ['إجازة إضافية',[2027,0,7],[2027,0,7],1,'معظم المناطق'],
+ ['إجازة منتصف العام',[2027,0,8],[2027,0,16],1,'الفصل الثاني يبدأ الأحد 17 يناير'],
+ ['إجازة يوم التأسيس المدرسية',[2027,1,19],[2027,1,22],1,''],
+ ['إجازة عيد الفطر المدرسية',[2027,1,26],[2027,2,13],1,'العودة الأحد 14 مارس'],
+ ['إجازة إضافية',[2027,3,11],[2027,3,11],1,'معظم المناطق'],
+ ['إجازة عيد الأضحى المدرسية',[2027,4,7],[2027,4,22],1,'تبدأ 30 أبريل في مكة والمدينة وجدة والطائف'],
+ ['بداية إجازة نهاية العام',[2027,5,25],[2027,5,25],1,'بعد دوام الخميس 24 يونيو، و1 يوليو في مكة والمدينة وجدة والطائف']
+].map(([name,a,b,brk,note])=>({name,s:gU(...a),e:gU(...b),sch:1,brk,note}));
+let SCHOOL=BUILTIN,dbList=null,col=null;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pD=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v||''));return m?gU(+m[1],+m[2]-1,+m[3]):null};
+const fromDoc=d=>{const x=d.data()||{};const s=pD(x.from),e=pD(x.to);if(s==null||e==null||e<s)return null;return {id:d.id,name:esc(String(x.name||'').slice(0,60)),s,e,sch:1,brk:x.brk?1:0,note:esc(String(x.note||'').slice(0,120))}};
+const evc=new Map();
+function evYear(Y){
+  if(evc.has(Y))return evc.get(Y);
+  const out=[];
+  const fixed=(name,m,d,since,off,note)=>{if(Y<since)return;const t=gU(Y,m,d);let comp='';const w=gP(t).w;if(off&&w===5)comp='تعويض: الخميس '+gStr(t-DAY);if(off&&w===6)comp='تعويض: الأحد '+gStr(t+DAY);out.push({name,s:t,e:t,off,note:comp||note})};
+  fixed('يوم التأسيس',1,22,2022,1,'');
+  fixed('يوم العلم',2,11,2023,0,'ليست إجازة');
+  fixed('اليوم الوطني',8,23,2005,1,'');
+  const h0=toH(gU(Y,0,1)).y,h1=toH(gU(Y,11,31)).y;
+  for(let H=h0;H<=h1;H++){
+    const add=(name,m,d,len,off,note)=>{const s=hToG(H,m,d);if(s==null)return;const e=s+(len-1)*DAY;if(gP(s).y===Y||gP(e).y===Y)out.push({name,s,e,off,note})};
+    add('بداية رمضان',9,1,1,0,'');
+    add('عيد الفطر',10,1,4,1,'');
+    add('يوم عرفة',12,9,1,0,'');
+    add('عيد الأضحى',12,9,4,1,'');
+    add('رأس السنة الهجرية',1,1,1,0,'ليست إجازة');
+  }
+  SCHOOL.forEach(x=>{if(gP(x.s).y===Y||gP(x.e).y===Y)out.push(x)});
+  out.sort((a,b)=>a.s-b.s||(b.off|0)-(a.off|0));evc.set(Y,out);return out;
+}
+const dayEv=t=>evYear(gP(t).y).filter(e=>t>=e.s&&t<=e.e);
+const rem=t=>{const d=Math.round((t-TODAY)/DAY);return d===0?'اليوم':d===1?'غداً':d>0?`بعد ${d} يوماً`:`قبل ${-d} يوماً`};
+const kind=e=>e.off?'':e.sch?'s':'o';
+const dur=e=>{const n=Math.round((e.e-e.s)/DAY)+1;return n>1?n+' أيام':'يوم واحد'};
+
+let S={tab:'cal',mode:'g',gy:gP(TODAY).y,gm:gP(TODAY).m,hy:toH(TODAY).y,hm:toH(TODAY).m,sel:TODAY,yr:gP(TODAY).y};
+const save=()=>window.claude?.hot?.snapshot?.(()=>S);
+
+function hero(){
+  $('tH').textContent=WD[gP(TODAY).w]+' '+hStr(TODAY);
+  $('tG').textContent=gStr(TODAY)+(cal==='islamic-umalqura'?' · أم القرى':' · هجري حسابي');
+  const Y=gP(TODAY).y,nx=[...evYear(Y),...evYear(Y+1)].find(e=>e.off&&e.e>=TODAY);
+  if(!nx){$('next').hidden=true;return}
+  const d=Math.round((nx.s-TODAY)/DAY);
+  $('next').innerHTML=`<b>${d<=0?'الآن':d+'<i> يوماً</i>'}</b><div><strong>${nx.name}</strong><small>${gStr(nx.s)}</small></div>`;
+  const ns=[...evYear(Y),...evYear(Y+1)].find(e=>e.sch&&e.brk&&e.e>=TODAY);
+  if(ns){const d2=Math.round((ns.s-TODAY)/DAY);$('nextS').innerHTML=`<b>${d2<=0?'الآن':d2+'<i> يوماً</i>'}</b><div><strong>${ns.name.replace(' المدرسية','')}</strong><small>مدرسية · ${gStr(ns.s)}</small></div>`}else $('nextS').hidden=true;
+  return nx;
+}
+
+function grid(){
+  let start,len,title,sub;
+  if(S.mode==='g'){
+    start=gU(S.gy,S.gm,1);len=gP(gU(S.gy,S.gm+1,0)).d;title=gN(S.gm)+' '+S.gy;
+    const a=toH(start),b=toH(start+(len-1)*DAY);
+    sub=a.m===b.m?`${hN(a.m)} ${a.y}هـ`:`${hN(a.m)}${a.y!==b.y?' '+a.y+'هـ':''} – ${hN(b.m)} ${b.y}هـ`;
+  }else{
+    start=hToG(S.hy,S.hm,1);len=hLen(S.hy,S.hm);title=hN(S.hm)+' '+S.hy+'هـ';
+    const a=gP(start),b=gP(start+(len-1)*DAY);
+    sub=(a.m===b.m?`${gN(a.m)} ${a.y}`:`${gN(a.m)}${a.y!==b.y?' '+a.y:''} – ${gN(b.m)} ${b.y}`);
+  }
+  $('mt').textContent=title;$('ms').textContent=sub;
+  let h=WD.map((w,i)=>`<div class="wd${i>4?' we':''}" title="${w}">${['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][i]}</div>`).join('');
+  h+='<div class="c x"></div>'.repeat(gP(start).w);
+  const seen=new Map();
+  for(let i=0;i<len;i++){
+    const t=start+i*DAY,g=gP(t),hh=toH(t),ev=dayEv(t);
+    ev.forEach(e=>seen.set(e.name+e.s,e));
+    const off=ev.some(e=>e.off),sch=!off&&ev.some(e=>e.sch&&e.brk),occ=!off&&!sch&&ev.length;
+    const big=S.mode==='g'?g.d:hh.d,small=S.mode==='g'?hh.d:g.d;
+    const cls=['c',g.w>4?'we':'',off?'off':'',sch?'sch':'',occ?'occ':'',t===TODAY?'now':'',t===S.sel?'sel':''].join(' ');
+    h+=`<button class="${cls}" data-t="${t}" aria-label="${WD[g.w]} ${hStr(t)} ${gStr(t)} ${ev.map(e=>e.name).join('، ')}"><span class="a">${big}</span><span class="b">${small}</span></button>`;
+  }
+  $('grid').innerHTML=h;
+  $('mev').innerHTML=[...seen.values()].map(e=>`<li><i class="${kind(e)}"></i>${e.name}${e.off||e.brk&&e.e>e.s?' · '+dur(e):''}<span>${S.mode==='g'?gStr(e.s):hStr(e.s)}</span></li>`).join('');
+  $('mG').setAttribute('aria-pressed',S.mode==='g');$('mH').setAttribute('aria-pressed',S.mode==='h');
+}
+
+const pad=x=>String(x).padStart(2,'0');
+function fillConv(t){const g=gP(t),h=toH(t);$('gIn').value=`${g.y}-${pad(g.m+1)}-${pad(g.d)}`;$('hD').value=h.d;$('hM').value=h.m;$('hY').value=h.y}
+function out(t,msg){
+  if(t==null){$('out').innerHTML=`<span class="w">${msg}</span>`;return}
+  const ev=dayEv(t);
+  $('out').innerHTML=`<span class="w">${WD[gP(t).w]}</span><div class="k">${hStr(t)}</div><div class="k2">${gStr(t)}</div>${ev.map(e=>`<span class="ev">${e.name}</span>`).join('')}<span class="r">${rem(t)}</span>`;
+}
+function det(){
+  const t=S.sel,g=gP(t),ev=dayEv(t);
+  $('det').innerHTML=`<div><span class="k">${WD[g.w]} ${hStr(t)}</span><span class="gg">${gStr(t)}</span></div><div class="tg">${ev.length?ev.map(e=>`<span class="${kind(e)}">${e.name}${e.e>e.s?' · '+dur(e):''}</span>`).join(''):'<span class="n">لا توجد إجازة أو مناسبة في هذا اليوم</span>'}</div><span class="rr">${rem(t)}</span>`;
+}
+function rerender(){evc.clear();hero();grid();hol();out(S.sel);det();edList()}
+function select(t,move){
+  S.sel=t;fillConv(t);out(t);det();
+  if(move){const g=gP(t),h=toH(t);S.gy=g.y;S.gm=g.m;S.hy=h.y;S.hm=h.m}
+  grid();save();
+}
+
+function hol(){
+  const f=S.f||'all',ev=evYear(S.yr).filter(e=>f==='all'||(f==='off'?!e.sch:e.sch));
+  document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
+  $('ht').textContent='الإجازات والمناسبات '+S.yr;
+  const hasS=evYear(S.yr).some(e=>e.sch);$('miss').hidden=hasS||f==='off';$('miss').textContent='لم تُضف الإجازات المدرسية لسنة '+S.yr+' بعد. تُضاف عند صدور التقويم الدراسي من وزارة التعليم.';
+  $('list').innerHTML=ev.map(e=>{
+    const many=e.e>e.s,past=e.e<TODAY;
+    const A=toH(e.s),B=toH(e.e),hd=!many?hStr(e.s):A.m===B.m?`${A.d}–${hStr(e.e)}`:`${A.d} ${hN(A.m)}${A.y!==B.y?' '+A.y+'هـ':''} – ${hStr(e.e)}`;
+    const gd=many?`${gP(e.s).d} ${gN(gP(e.s).m)} – ${gStr(e.e)}`:`${WD[gP(e.s).w]} ${gStr(e.s)}`;
+    return `<div class="h${past?' past':''}"><span class="dot ${kind(e)}"></span><span class="n">${e.name}<em>${e.off?'إجازة رسمية · '+dur(e):e.sch?(e.brk?'إجازة مدرسية · '+dur(e):'مدرسي'):'مناسبة'}${e.note?' · '+e.note:''}</em></span><span class="d"><span>${hd}</span><span class="sep"> · </span><span>${gd}</span></span><span class="r">${past?'انتهت':e.s<=TODAY?'الآن':rem(e.s)}</span></div>`;
+  }).join('');
+}
+
+function tab(p){S.tab=p;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));['cal','conv','hol'].forEach(x=>$('p-'+x).hidden=x!==p);save()}
+
+$('hM').innerHTML=HM.map((m,i)=>`<option value="${i+1}">${m} (${i+1})</option>`).join('');
+$('hD').innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.p));
+$('prev').onclick=()=>{if(S.mode==='g'){if(--S.gm<0){S.gm=11;S.gy--}}else{if(--S.hm<1){S.hm=12;S.hy--}}grid();save()};
+$('nextM').onclick=()=>{if(S.mode==='g'){if(++S.gm>11){S.gm=0;S.gy++}}else{if(++S.hm>12){S.hm=1;S.hy++}}grid();save()};
+$('today').onclick=()=>select(TODAY,true);
+$('mG').onclick=()=>{S.mode='g';const g=gP(S.sel);S.gy=g.y;S.gm=g.m;grid();save()};
+$('mH').onclick=()=>{S.mode='h';const h=toH(S.sel);S.hy=h.y;S.hm=h.m;grid();save()};
+$('grid').onclick=e=>{const b=e.target.closest('[data-t]');if(b)select(+b.dataset.t,false)};
+$('gIn').addEventListener('change',()=>{const v=$('gIn').value.split('-').map(Number);if(v.length===3&&v[0]>1900)select(gU(v[0],v[1]-1,v[2]),true)});
+const hChange=()=>{const y=+$('hY').value,m=+$('hM').value,d=+$('hD').value;if(!(y>=1350&&y<=1500)){out(null,'أدخل سنة هجرية بين 1350 و 1500');return}const t=hToG(y,m,d);if(t==null||toH(t).d!==d){out(null,`شهر ${hN(m)} ${y}هـ عدد أيامه ${hLen(y,m)} يوماً`);return}select(t,true)};
+['hD','hM','hY'].forEach(i=>$(i).addEventListener('change',hChange));
+$('show').onclick=()=>{select(S.sel,true);tab('cal')};
+$('copy').onclick=async()=>{const txt=`${WD[gP(S.sel).w]} ${hStr(S.sel)} الموافق ${gStr(S.sel)}`;try{await navigator.clipboard.writeText(txt);$('copy').textContent='تم النسخ'}catch{$('copy').textContent='تعذّر النسخ'}setTimeout(()=>$('copy').textContent='نسخ التاريخ',1500)};
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.f=b.dataset.f;hol();save()});
+$('yp').onclick=()=>{S.yr--;hol();save()};
+$('yn').onclick=()=>{S.yr++;hol();save()};
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',evYear(S.yr).map(x=>({'المناسبة':x.name,'هجري':hStr(x.s),'ميلادي من':gStr(x.s),'ميلادي إلى':gStr(x.e),'النوع':x.off?'إجازة رسمية':x.sch?'مدرسي':'مناسبة','ملاحظة':x.note||''}))));
+
+const iso=t=>{const g=gP(t);return `${g.y}-${pad(g.m+1)}-${pad(g.d)}`};
+function edList(){
+  if(!col)return;
+  const L=(dbList||[]).slice().sort((a,b)=>a.s-b.s);
+  $('eL').innerHTML=L.length?L.map(e=>`<li><span>${e.name}<small>${gStr(e.s)}${e.e>e.s?' – '+gStr(e.e):''}${e.brk?'':' · موعد'}</small></span><button type="button" data-del="${esc(e.id)}">حذف</button></li>`).join(''):'<li><span>لا توجد إجازات محفوظة بعد</span></li>';
+}
+const msg=t=>{$('eMsg').textContent=t};
+$('edf').addEventListener('submit',async ev=>{
+  ev.preventDefault();if(!col)return;
+  const name=$('eN').value.trim(),from=$('eS').value,to=$('eE').value||from;
+  if(!name||!pD(from)||!pD(to)){msg('أكمل الاسم والتاريخ');return}
+  if(pD(to)<pD(from)){msg('تاريخ النهاية قبل البداية');return}
+  $('eAdd').disabled=true;msg('جارٍ الحفظ…');
+  try{await col.doc().set({name,from,to,brk:$('eT').value==='1',note:$('eNo').value.trim(),added:Date.now()});$('edf').reset();msg('تمت الإضافة')}
+  catch(e){msg(e?.code==='invalid_argument'?'ليست لديك صلاحية تعديل الإجازات':'تعذّر الحفظ، حاول مرة أخرى')}
+  $('eAdd').disabled=false;
+});
+$('eL').addEventListener('click',async ev=>{
+  const b=ev.target.closest('[data-del]');if(!b||!col)return;
+  if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='تأكيد الحذف';setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='حذف'}},4000);return}
+  b.disabled=true;try{await col.doc(b.dataset.del).delete();msg('تم الحذف')}catch(e){msg('تعذّر الحذف');b.disabled=false}
+});
+async function initDb(){
+  let db=null;try{db=await window.claude?.use?.('db')}catch{}
+  if(!db)return;
+  let canEdit=null;try{const u=await window.claude.use('user');canEdit=u?await u.canEdit():null}catch{}
+  col=db.collection('school');
+  if(canEdit!==false)$('ed').hidden=false;
+  col.onSnapshot(snap=>{
+    const list=snap.docs.map(fromDoc).filter(Boolean);
+    if(snap.empty&&snap.metadata.fromCache)return;
+    dbList=list;SCHOOL=list.length?list:BUILTIN;rerender();
+  },()=>{});
+}
+const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const setTheme=m=>{document.documentElement.dataset.theme=m;$('th').setAttribute('aria-label',m==='dark'?'الوضع النهاري':'الوضع الليلي');const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=m==='dark'?'#06150e':'#0c4a30'};
+try{const m=localStorage.getItem('theme');if(m==='dark'||m==='light')setTheme(m)}catch{}
+$('th').onclick=()=>{const m=isDark()?'light':'dark';setTheme(m);try{localStorage.setItem('theme',m)}catch{}};
+const start=d=>{const nx=hero();if(d&&d.sel)S={...S,...d};else if(nx)S.yr=gP(nx.s).y;fillConv(S.sel);out(S.sel);grid();hol();det();tab(S.tab);initDb()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
