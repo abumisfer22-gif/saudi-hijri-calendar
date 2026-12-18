@@ -186,6 +186,7 @@ header>div:first-of-type{padding-inline-end:52px}
 #qS{font-size:14px;color:var(--mute);max-width:42ch}
 #qS.ok{color:var(--g);font-weight:700;font-size:16px}
 @media(prefers-reduced-motion:reduce){#dial{transition:none}}
+#cr{border-top:1px solid var(--line);padding:14px 16px 18px;text-align:center;font-size:13px;color:var(--mute);line-height:1.8}#cr a{color:var(--g);text-decoration:none;direction:ltr;unicode-bidi:isolate}
 nav .sh{display:none}
 @media(max-width:600px){.wd{font-size:clamp(9px,2.75vw,13px)!important;font-weight:500;letter-spacing:-.2px;overflow:visible}}
 @media(max-width:600px){
@@ -332,6 +333,7 @@ nav button{max-width:none;padding:0 4px;font-size:14px;gap:3px}nav svg{width:18p
     <p>إذا وافق يوم التأسيس أو اليوم الوطني يوم جمعة يُعوَّض بالخميس قبله، وإذا وافق يوم سبت يُعوَّض بالأحد بعده.</p>
   </details>
 </section>
+<footer id="cr">© 2026 محمد القحطاني · جميع الحقوق محفوظة<br><a href="mailto:abumisfer22@gmail.com">abumisfer22@gmail.com</a></footer>
 </div>
 
 <script>
@@ -558,7 +560,8 @@ try{const v=JSON.parse(localStorage.getItem('loc')||'null');if(v&&isFinite(v.lat
 const tf=new Intl.DateTimeFormat('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'});
 const fmtT=ms=>tf.format(new Date(ms));
 const nearest=(la,lo)=>{let b=null,d=1e9;for(const c of CITIES){const k=km(la,lo,c[1],c[2]);if(k<d){d=k;b=c}}return [b,d]};
-function setLoc(lat,lng,name,auto){LOC={lat,lng,name,auto};try{localStorage.setItem('loc',JSON.stringify(LOC))}catch{}renderPr()}
+const toWidget=()=>{try{if(LOC&&window.AndroidApp)window.AndroidApp.saveLocation(LOC.lat,LOC.lng,String(LOC.name).replace(/&[a-z#0-9]+;/g,''))}catch{}};
+function setLoc(lat,lng,name,auto){LOC={lat,lng,name,auto};try{localStorage.setItem('loc',JSON.stringify(LOC))}catch{}renderPr();toWidget()}
 function locate(){
   if(!navigator.geolocation){if(!LOC)setLoc(CITIES[0][1],CITIES[0][2],CITIES[0][0],false);$('locN').textContent=(LOC?.name||'')+' · تحديد الموقع غير متاح هنا، اختر مدينتك';return}
   $('locN').textContent='جارٍ تحديد موقعك…';
@@ -600,7 +603,7 @@ $('city').onchange=()=>{const c=CITIES.find(c=>c[0]===$('city').value);if(c)setL
 $('locB').onclick=locate;
 $('cmp').onclick=()=>{cmpOn=false;startCmp()};
 setInterval(()=>{if(S.tab==='pr')renderPr()},30e3);
-if(LOC)renderPr();
+if(LOC){renderPr();toWidget()}
 if(!LOC||LOC.auto)locate();
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const setTheme=m=>{document.documentElement.dataset.theme=m;$('th').setAttribute('aria-label',m==='dark'?'الوضع النهاري':'الوضع الليلي');const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=m==='dark'?'#06150e':'#0c4a30'};

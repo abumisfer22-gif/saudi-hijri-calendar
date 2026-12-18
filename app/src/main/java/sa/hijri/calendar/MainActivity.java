@@ -6,7 +6,9 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
+import android.content.SharedPreferences;
 import android.webkit.GeolocationPermissions;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
@@ -72,6 +74,20 @@ public class MainActivity extends Activity {
                 }
             }
         });
+
+        // Lets the page hand its chosen location to the home-screen widget.
+        web.addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public void saveLocation(double lat, double lng, String name) {
+                if (Double.isNaN(lat) || Double.isNaN(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
+                SharedPreferences.Editor e = getSharedPreferences(PrayerWidget.PREFS, MODE_PRIVATE).edit();
+                e.putLong("lat", Double.doubleToLongBits(lat));
+                e.putLong("lng", Double.doubleToLongBits(lng));
+                e.putString("name", name == null ? "" : name);
+                e.apply();
+                PrayerWidget.refreshAll(getApplicationContext());
+            }
+        }, "AndroidApp");
 
         setContentView(web);
         if (state != null) web.restoreState(state);

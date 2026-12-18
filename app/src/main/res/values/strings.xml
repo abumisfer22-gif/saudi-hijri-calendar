@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">التقويم الهجري</string>
+    <string name="widget_name">مواقيت الصلاة</string>
+    <string name="widget_desc">التاريخ الهجري والصلاة القادمة</string>
 </resources>
