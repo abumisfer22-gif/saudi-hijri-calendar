@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0c4a30">
 <title>التقويم الهجري والميلادي</title>
-<meta name="claude:search" content="تقويم سعودي يعرض التاريخ الهجري (أم القرى) والميلادي معاً، مع الإجازات الرسمية والإجازات المدرسية والمناسبات، مع تفاصيل اليوم عند لمسه وتحديث الإجازات المدرسية لكل عام في المملكة العربية السعودية ومحوّل تاريخ بين الهجري والميلادي. Saudi Hijri and Gregorian calendar app with official holidays, countdown and a date converter. بطاقة بتبويبات ووضع نهاري وليلي على خلفية خضراء بزخرفة هندسية.">
+<meta name="claude:search" content="تقويم سعودي يعرض التاريخ الهجري (أم القرى) والميلادي معاً، مع الإجازات الرسمية والإجازات المدرسية والمناسبات، مع مواقيت الصلاة واتجاه القبلة وتفاصيل اليوم عند لمسه وتحديث الإجازات المدرسية لكل عام في المملكة العربية السعودية ومحوّل تاريخ بين الهجري والميلادي. Saudi Hijri and Gregorian calendar app with official holidays, countdown and a date converter. بطاقة بتبويبات ووضع نهاري وليلي على خلفية خضراء بزخرفة هندسية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -157,6 +157,35 @@ header>div:first-of-type{padding-inline-end:52px}
 #th .sun{display:none}
 :root[data-theme=dark] #th .sun{display:block}:root[data-theme=dark] #th .moon{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #th .sun{display:block}:root:not([data-theme=light]) #th .moon{display:none}}
+.pb select{grid-column:1/-1}
+#nxP{margin:4px 0 12px;border-radius:16px;padding:14px 16px;color:#fff;background:linear-gradient(160deg,#14995a,#0a6b3d);border:1px solid #06663a;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -3px 0 #00000030,0 6px 16px #0a7a4640;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 12px}
+#nxP small{font-size:13px;opacity:.85;grid-column:1/-1}
+#nxP b{font-family:"Noto Kufi Arabic","Readex Pro",sans-serif;font-size:22px;line-height:1.4}
+#nxP .tm{font-size:22px;font-weight:700;direction:ltr}
+#nxP .cd2{grid-column:1/-1;font-size:14px;color:#ffe9a8;font-weight:600}
+#prL{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#prL li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,light-dark(#fff,#163024),light-dark(#f5f9f6,#112519));box-shadow:inset 0 1px 0 var(--hi),0 2px 5px var(--drop)}
+#prL li .t{font-weight:700;font-size:17px;direction:ltr}
+#prL li i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+#prL li.past{opacity:.55}
+#prL li.nx{border-color:var(--g);box-shadow:0 0 0 2px light-dark(#0a7a4630,#35b97a40),0 3px 8px var(--drop)}#prL li.nx i{background:var(--g)}
+#prL li.sr .n{color:var(--mute)}
+.fine{font-size:13px;color:var(--mute);margin:10px 0 0}
+.h2b{font-size:19px;margin:20px 0 8px}
+#qb{display:grid;justify-items:center;gap:8px;text-align:center}
+#cmp{width:min(250px,72vw);height:auto;filter:drop-shadow(0 6px 12px var(--drop))}
+#cmp .rim{fill:light-dark(#fff,#132a1e);stroke:var(--line);stroke-width:3}
+#cmp .tk{stroke:var(--mute);stroke-width:1}#cmp .tk.m{stroke-width:2.2;stroke:var(--ink)}
+#cmp .cd{fill:var(--mute);font:600 13px "Readex Pro",sans-serif;text-anchor:middle}#cmp .cd.n{fill:#c0392b}
+#cmp .ql{stroke:var(--gold);stroke-width:3;stroke-linecap:round}
+#cmp .kaaba{fill:#1a1a1a}#cmp .band{fill:#e2bd5c}
+#cmp .ptr{fill:var(--mute)}#cmp .ptr.ok{fill:var(--g)}
+#cmp .hub{fill:var(--gold)}
+#dial{transition:transform .25s linear;transform-origin:100px 100px}
+#qT{font-size:16px;font-weight:600}
+#qS{font-size:14px;color:var(--mute);max-width:42ch}
+#qS.ok{color:var(--g);font-weight:700;font-size:16px}
+@media(prefers-reduced-motion:reduce){#dial{transition:none}}
 nav .sh{display:none}
 @media(max-width:600px){.wd{font-size:clamp(9px,2.75vw,13px)!important;font-weight:500;letter-spacing:-.2px;overflow:visible}}
 @media(max-width:600px){
@@ -171,7 +200,7 @@ header{gap:8px!important;padding-bottom:10px!important;grid-template-columns:min
 #next div,#nextS div{font-size:13px;line-height:1.35;width:100%}
 #next small,#nextS small{display:none}
 nav{padding:10px 14px 0;gap:4px}
-nav button{max-width:none;padding:0 6px;font-size:14px;gap:4px}nav svg{width:18px;height:18px}nav .lg{display:none}nav .sh{display:inline}
+nav button{max-width:none;padding:0 4px;font-size:14px;gap:3px}nav svg{width:18px;height:18px}nav .lg{display:none}nav .sh{display:inline}
 .p{padding:12px 14px 16px}
 .bar h2{font-size:17px}
 .bar .seg{justify-self:stretch}.bar .seg button{flex:1;padding:0 8px}
@@ -197,6 +226,7 @@ nav button{max-width:none;padding:0 6px;font-size:14px;gap:4px}nav svg{width:18p
 </header>
 <nav role="tablist">
   <button role="tab" id="t-cal" aria-selected="true" data-p="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>التقويم</button>
+  <button role="tab" id="t-pr" aria-selected="false" data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 2.5-4.5 4.6-4.5 7.2V20h9v-9.8C16.5 7.6 15 5.5 12 3z"/><path d="M4 20h16M10 20v-4a2 2 0 0 1 4 0v4"/></svg>الصلاة</button>
   <button role="tab" id="t-conv" aria-selected="false" data-p="conv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg><span class="lg">تحويل التاريخ</span><span class="sh">التحويل</span></button>
   <button role="tab" id="t-hol" aria-selected="false" data-p="hol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3.5a8.5 8.5 0 1 0 4.5 13.6A7 7 0 0 1 16 3.5z"/><path d="M17.5 8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="currentColor" stroke="none"/></svg>الإجازات</button>
 </nav>
@@ -218,6 +248,31 @@ nav button{max-width:none;padding:0 6px;font-size:14px;gap:4px}nav svg{width:18p
   <div id="det" aria-live="polite"></div>
   <div class="key"><span><i class="dot"></i>إجازة رسمية</span><span><i class="dot s"></i>إجازة مدرسية</span><span><i class="dot o"></i>مناسبة</span></div>
   <ul id="mev"></ul>
+</section>
+
+<section class="p" id="p-pr" hidden>
+  <div class="bar pb">
+    <div><h2>مواقيت الصلاة</h2><div class="sub" id="locN">جارٍ تحديد الموقع…</div></div>
+    <button class="ic" id="locB" aria-label="تحديد موقعي تلقائياً" title="تحديد موقعي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></button>
+    <select id="city" aria-label="اختر المدينة"></select>
+  </div>
+  <div id="nxP"></div>
+  <ul id="prL"></ul>
+  <p class="fine">حسب تقويم أم القرى (الفجر 18.5°، والعشاء بعد المغرب بـ90 دقيقة و120 في رمضان). قد تختلف عن التقويم الرسمي بدقيقة أو دقيقتين.</p>
+  <h2 class="h2b">اتجاه القبلة</h2>
+  <div id="qb">
+    <svg id="cmp" viewBox="0 0 200 200" role="img" aria-label="بوصلة القبلة">
+      <circle cx="100" cy="100" r="94" class="rim"/>
+      <g id="dial"><g id="ticks"></g>
+        <text x="100" y="34" class="cd n">ش</text><text x="170" y="105" class="cd">شر</text><text x="100" y="176" class="cd">ج</text><text x="30" y="105" class="cd">غ</text>
+        <g id="kb"><line x1="100" y1="100" x2="100" y2="40" class="ql"/><rect x="90" y="16" width="20" height="20" rx="2" class="kaaba"/><rect x="90" y="21" width="20" height="3.5" class="band"/></g>
+      </g>
+      <path d="M100 1l8 13h-16z" class="ptr" id="ptr"/>
+      <circle cx="100" cy="100" r="6" class="hub"/>
+    </svg>
+    <div id="qT"></div>
+    <div id="qS"></div>
+  </div>
 </section>
 
 <section class="p" id="p-conv" hidden>
@@ -423,7 +478,7 @@ function hol(){
   }).join('');
 }
 
-function tab(p){S.tab=p;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));['cal','conv','hol'].forEach(x=>$('p-'+x).hidden=x!==p);save()}
+function tab(p){S.tab=p;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));['cal','pr','conv','hol'].forEach(x=>$('p-'+x).hidden=x!==p);if(p==='pr'){renderPr();startCmp()}save()}
 
 $('hM').innerHTML=HM.map((m,i)=>`<option value="${i+1}">${m} (${i+1})</option>`).join('');
 $('hD').innerHTML=Array.from({length:30},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
@@ -479,6 +534,74 @@ async function initDb(){
     dbList=list;SCHOOL=list.length?list:BUILTIN;rerender();
   },()=>{});
 }
+// ---- prayer times (Umm al-Qura) and qibla
+const rad=d=>d*Math.PI/180,deg=x=>x*180/Math.PI,fixA=a=>{a%=360;return a<0?a+360:a},fixH=h=>{h%=24;return h<0?h+24:h};
+function sunPos(jd){const D=jd-2451545,g=fixA(357.529+0.98560028*D),q=fixA(280.459+0.98564736*D),L=fixA(q+1.915*Math.sin(rad(g))+0.020*Math.sin(rad(2*g))),e=23.439-0.00000036*D;const RA=deg(Math.atan2(Math.cos(rad(e))*Math.sin(rad(L)),Math.cos(rad(L))))/15;return {decl:deg(Math.asin(Math.sin(rad(e))*Math.sin(rad(L)))),eqt:q/15-fixH(RA)}}
+function prayTimes(t,lat,lng){
+  const g=gP(t);let Y=g.y,M=g.m+1;if(M<=2){Y--;M+=12}const A=Math.floor(Y/100),B=2-A+Math.floor(A/4);
+  const jd0=Math.floor(365.25*(Y+4716))+Math.floor(30.6001*(M+1))+g.d+B-1524.5-lng/360;
+  const mid=h=>fixH(12-sunPos(jd0+h/24).eqt);
+  const ang=(a,h,ccw)=>{const {decl}=sunPos(jd0+h/24),n=mid(h),c=(-Math.sin(rad(a))-Math.sin(rad(decl))*Math.sin(rad(lat)))/(Math.cos(rad(decl))*Math.cos(rad(lat)));const T=deg(Math.acos(Math.max(-1,Math.min(1,c))))/15;return n+(ccw?-T:T)};
+  const asr=h=>{const {decl}=sunPos(jd0+h/24);return ang(-deg(Math.atan(1/(1+Math.tan(rad(Math.abs(lat-decl)))))),h,false)};
+  let f=ang(18.5,5,true),sr=ang(0.833,6,true),dh=mid(12),as=asr(13),mg=ang(0.833,18,false);
+  f=ang(18.5,f,true);sr=ang(0.833,sr,true);dh=mid(dh);as=asr(as);mg=ang(0.833,mg,false);
+  const is=mg+(toH(t).m===9?2:1.5),toMs=h=>t+Math.round((h-lng/15)*60)*60e3;
+  return [['الفجر',f],['الشروق',sr],['الظهر',dh],['العصر',as],['المغرب',mg],['العشاء',is]].map(([n,h],i)=>({n,ms:toMs(h),sr:i===1}));
+}
+const KA=[21.4225,39.8262];
+const qibla=(la,lo)=>{const p1=rad(la),p2=rad(KA[0]),dl=rad(KA[1]-lo);return fixA(deg(Math.atan2(Math.sin(dl),Math.cos(p1)*Math.tan(p2)-Math.sin(p1)*Math.cos(dl))))};
+const km=(a,b,c,d)=>{const x=Math.sin(rad(c-a)/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(rad(d-b)/2)**2;return 6371*2*Math.asin(Math.sqrt(x))};
+const DIRS=['الشمال','الشمال الشرقي','الشرق','الجنوب الشرقي','الجنوب','الجنوب الغربي','الغرب','الشمال الغربي'];
+const CITIES=[['الرياض',24.7136,46.6753],['مكة المكرمة',21.3891,39.8579],['المدينة المنورة',24.5247,39.5692],['جدة',21.4858,39.1925],['الدمام',26.4207,50.0888],['الخبر',26.2172,50.1971],['الظهران',26.2361,50.0393],['الأحساء',25.3833,49.5864],['الجبيل',27.0046,49.646],['الطائف',21.2703,40.4158],['تبوك',28.3835,36.5662],['أبها',18.2164,42.5053],['خميس مشيط',18.306,42.729],['بريدة',26.326,43.975],['عنيزة',26.0843,43.9935],['حائل',27.5114,41.7208],['جازان',16.8892,42.5511],['نجران',17.5656,44.2289],['ينبع',24.089,38.0618],['الباحة',20.0129,41.4677],['عرعر',30.9753,41.0381],['سكاكا',29.9697,40.2064],['الخرج',24.1556,47.312],['حفر الباطن',28.4328,45.9708],['القطيف',26.5196,50.0115],['الرس',25.8694,43.4973],['القريات',31.3317,37.3428],['بيشة',19.9984,42.6052],['المجمعة',25.9039,45.3456],['الدوادمي',24.5077,44.3924],['وادي الدواسر',20.4645,44.781],['رابغ',22.7986,39.0349],['الوجه',26.2455,36.4525],['شرورة',17.4667,47.1167],['صبيا',17.1495,42.6254]];
+let LOC=null,heading=null,cmpOn=false;
+try{const v=JSON.parse(localStorage.getItem('loc')||'null');if(v&&isFinite(v.lat)&&isFinite(v.lng))LOC={lat:+v.lat,lng:+v.lng,name:esc(String(v.name||'').slice(0,60)),auto:!!v.auto}}catch{}
+const tf=new Intl.DateTimeFormat('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'});
+const fmtT=ms=>tf.format(new Date(ms));
+const nearest=(la,lo)=>{let b=null,d=1e9;for(const c of CITIES){const k=km(la,lo,c[1],c[2]);if(k<d){d=k;b=c}}return [b,d]};
+function setLoc(lat,lng,name,auto){LOC={lat,lng,name,auto};try{localStorage.setItem('loc',JSON.stringify(LOC))}catch{}renderPr()}
+function locate(){
+  if(!navigator.geolocation){if(!LOC)setLoc(CITIES[0][1],CITIES[0][2],CITIES[0][0],false);$('locN').textContent=(LOC?.name||'')+' · تحديد الموقع غير متاح هنا، اختر مدينتك';return}
+  $('locN').textContent='جارٍ تحديد موقعك…';
+  navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude,lo=p.coords.longitude,[c,d]=nearest(la,lo);setLoc(la,lo,d<35?c[0]:d<250?'قرب '+c[0]:'موقعك الحالي',true)},
+    ()=>{if(!LOC)setLoc(CITIES[0][1],CITIES[0][2],CITIES[0][0],false);else renderPr();$('locN').textContent=LOC.name+' · تعذّر تحديد الموقع تلقائياً، اختر مدينتك من القائمة'},
+    {enableHighAccuracy:false,timeout:12000,maximumAge:1800e3});
+}
+function renderPr(){
+  if(!LOC)return;
+  const now=Date.now(),T=prayTimes(TODAY,LOC.lat,LOC.lng);
+  $('locN').textContent=LOC.name+(LOC.auto?' · حُدِّد تلقائياً':'');
+  $('city').value=CITIES.some(c=>c[0]===LOC.name)?LOC.name:'';
+  let nx=T.find(x=>!x.sr&&x.ms>now);if(!nx){nx=prayTimes(TODAY+DAY,LOC.lat,LOC.lng)[0];nx={...nx,tom:1}}
+  const m=Math.max(0,Math.round((nx.ms-now)/60e3)),hh=Math.floor(m/60),mm=m%60;
+  $('nxP').innerHTML=`<small>الصلاة القادمة</small><b>${nx.n}</b><span class="tm">${fmtT(nx.ms)}</span><span class="cd2">بعد ${hh?hh+' ساعة و':''}${mm} دقيقة${nx.tom?' (غداً)':''}</span>`;
+  $('prL').innerHTML=T.map(x=>`<li class="${x.ms<=now?'past':''}${x===nx?' nx':''}${x.sr?' sr':''}"><i></i><span class="n">${x.n}</span><span class="t">${fmtT(x.ms)}</span></li>`).join('');
+  const b=qibla(LOC.lat,LOC.lng),d=Math.round(km(LOC.lat,LOC.lng,KA[0],KA[1]));
+  $('kb').setAttribute('transform',`rotate(${b.toFixed(1)} 100 100)`);
+  $('qT').textContent=`القبلة ${Math.round(b)}° من الشمال باتجاه ${DIRS[Math.round(b/45)%8]} · تبعد عنك الكعبة ${d.toLocaleString('en')} كم`;
+  drawCmp();
+}
+function drawCmp(){
+  if(!LOC)return;const b=qibla(LOC.lat,LOC.lng);
+  $('dial').style.transform=`rotate(${-(heading||0)}deg)`;
+  if(heading==null){if(!cmpOn)$('qS').textContent='وجّه أعلى الجوال نحو الشمال، فتكون الكعبة في اتجاه السهم الذهبي.';$('ptr').classList.remove('ok');$('qS').classList.remove('ok');return}
+  const diff=fixA(b-heading),ok=diff<6||diff>354;
+  $('ptr').classList.toggle('ok',ok);$('qS').classList.toggle('ok',ok);
+  $('qS').textContent=ok?'أنت متجه إلى القبلة':`أدر الجوال ${diff<180?'يميناً':'يساراً'} ${Math.round(diff<180?diff:360-diff)}° حتى تصبح الكعبة أعلى البوصلة`;
+}
+function onOri(e){let h=null;if(e.webkitCompassHeading!=null)h=e.webkitCompassHeading;else if(e.absolute&&e.alpha!=null)h=360-e.alpha;if(h==null)return;heading=fixA(h+(screen.orientation?.angle||0));drawCmp()}
+function startCmp(){
+  if(cmpOn)return;cmpOn=true;
+  const go=()=>{addEventListener('deviceorientationabsolute',onOri,true);addEventListener('deviceorientation',onOri,true);$('qS').textContent='جارٍ تشغيل البوصلة… حرّك الجوال على شكل 8 لمعايرتها.';setTimeout(()=>{if(heading==null)$('qS').textContent='البوصلة غير متاحة هنا. وجّه أعلى الجوال نحو الشمال، فتكون الكعبة في اتجاه السهم الذهبي.'},3500)};
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(r=>r==='granted'?go():(cmpOn=false,$('qS').textContent='اضغط على البوصلة لتشغيلها، أو وجّه أعلى الجوال نحو الشمال فتكون الكعبة في اتجاه السهم الذهبي.')).catch(()=>{cmpOn=false;$('qS').textContent='اضغط على البوصلة لتشغيلها'})}else go()}catch{}
+}
+$('ticks').innerHTML=Array.from({length:72},(_,i)=>{const a=i*5,m=a%30===0,r1=m?78:83;return `<line class="tk${m?' m':''}" x1="100" y1="${100-r1}" x2="100" y2="12" transform="rotate(${a} 100 100)"/>`}).join('');
+$('city').innerHTML='<option value="">اختر مدينة…</option>'+CITIES.map(c=>`<option value="${c[0]}">${c[0]}</option>`).join('');
+$('city').onchange=()=>{const c=CITIES.find(c=>c[0]===$('city').value);if(c)setLoc(c[1],c[2],c[0],false)};
+$('locB').onclick=locate;
+$('cmp').onclick=()=>{cmpOn=false;startCmp()};
+setInterval(()=>{if(S.tab==='pr')renderPr()},30e3);
+if(LOC)renderPr();
+if(!LOC||LOC.auto)locate();
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const setTheme=m=>{document.documentElement.dataset.theme=m;$('th').setAttribute('aria-label',m==='dark'?'الوضع النهاري':'الوضع الليلي');const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=m==='dark'?'#06150e':'#0c4a30'};
 try{const m=localStorage.getItem('theme');if(m==='dark'||m==='light')setTheme(m)}catch{}
