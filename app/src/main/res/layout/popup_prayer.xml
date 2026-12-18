@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layoutDirection="rtl"
+    android:padding="20dp"
+    android:background="@drawable/p_bg">
+
+    <TextView android:id="@+id/p_city" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#CFE5D7" android:textSize="13dp" />
+    <TextView android:id="@+id/p_next" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#FFFFFF" android:textSize="24dp" android:textStyle="bold"
+        android:layout_marginTop="4dp" />
+    <TextView android:id="@+id/p_left" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#F3D27C" android:textSize="40dp" android:textStyle="bold"
+        android:layoutDirection="ltr" android:textDirection="ltr" android:fontFeatureSettings="tnum" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#CFE5D7" android:textSize="13dp" android:text="ساعة : دقيقة : ثانية" />
+    <TextView android:id="@+id/p_at" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#FFFFFF" android:textSize="15dp" android:layout_marginTop="6dp" />
+
+    <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#33FFFFFF"
+        android:layout_marginTop="14dp" android:layout_marginBottom="8dp" />
+
+    <TextView android:id="@+id/p_date" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:gravity="center" android:textColor="#E2BD5C" android:textSize="14dp" android:layout_marginBottom="6dp" />
+    <LinearLayout android:id="@+id/p_list" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layout_marginTop="14dp">
+        <TextView android:id="@+id/p_open" android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+            android:gravity="center" android:background="@drawable/p_btn" android:textColor="#1F1603"
+            android:textSize="15dp" android:textStyle="bold" android:text="فتح التقويم" android:layout_marginEnd="8dp" />
+        <TextView android:id="@+id/p_close" android:layout_width="0dp" android:layout_weight="1" android:layout_height="44dp"
+            android:gravity="center" android:background="@drawable/p_btn2" android:textColor="#FFFFFF"
+            android:textSize="15dp" android:text="إغلاق" />
+    </LinearLayout>
+</LinearLayout>

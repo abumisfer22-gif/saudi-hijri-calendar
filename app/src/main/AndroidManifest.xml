@@ -19,6 +19,13 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".PrayerPopup"
+            android:exported="false"
+            android:theme="@style/PopupTheme"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true" />
         <receiver
             android:name=".PrayerWidget"
             android:label="@string/widget_name"

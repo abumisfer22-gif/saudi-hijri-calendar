@@ -4,6 +4,12 @@
         <item name="android:navigationBarColor">#0C4A30</item>
         <item name="android:windowBackground">@color/bg</item>
     </style>
+    <style name="PopupTheme" parent="@android:style/Theme.DeviceDefault.Dialog.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+    </style>
     <color name="bg">#0C4A30</color>
     <color name="icon_bg">#0A7A46</color>
 </resources>

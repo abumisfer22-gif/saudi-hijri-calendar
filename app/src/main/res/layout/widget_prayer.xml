@@ -14,44 +14,51 @@
         android:orientation="vertical"
         android:gravity="center_vertical"
         android:paddingLeft="14dp"
-        android:paddingRight="14dp">
+        android:paddingRight="12dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp">
 
-        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
             <TextView android:id="@+id/w_prev" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_alignParentLeft="true" android:textColor="#CFE5D7" android:textSize="15sp" android:text="الظهر" />
+                android:textColor="#B8D6C4" android:textSize="12dp" android:maxLines="1" android:includeFontPadding="false" />
+            <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
             <TextView android:id="@+id/w_next" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_alignParentRight="true" android:textColor="#FFFFFF" android:textSize="18sp"
-                android:textStyle="bold" android:text="العصر" />
-        </RelativeLayout>
+                android:textColor="#FFFFFF" android:textSize="15dp" android:textStyle="bold" android:maxLines="1"
+                android:includeFontPadding="false" />
+        </LinearLayout>
 
         <ProgressBar android:id="@+id/w_bar"
             style="@android:style/Widget.ProgressBar.Horizontal"
-            android:layout_width="match_parent" android:layout_height="12dp"
-            android:layout_marginTop="6dp" android:layout_marginBottom="6dp"
-            android:max="1000" android:progress="600"
-            android:progressDrawable="@drawable/w_progress" />
+            android:layout_width="match_parent" android:layout_height="7dp"
+            android:layout_marginTop="5dp" android:layout_marginBottom="5dp"
+            android:max="1000" android:progressDrawable="@drawable/w_progress" />
 
-        <RelativeLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical">
             <TextView android:id="@+id/w_prev_t" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_alignParentLeft="true" android:textColor="#CFE5D7" android:textSize="14sp" android:text="11:50 ص" />
+                android:textColor="#B8D6C4" android:textSize="12dp" android:maxLines="1" android:includeFontPadding="false" />
+            <Chronometer android:id="@+id/w_left" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:gravity="center" android:textColor="#F3D27C" android:textSize="12dp"
+                android:format="بعد %s" android:maxLines="1" android:includeFontPadding="false" />
             <TextView android:id="@+id/w_next_t" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_alignParentRight="true" android:textColor="#F3D27C" android:textSize="16sp"
-                android:textStyle="bold" android:text="2:48 م" />
-        </RelativeLayout>
+                android:textColor="#FFFFFF" android:textSize="13dp" android:textStyle="bold" android:maxLines="1"
+                android:includeFontPadding="false" />
+        </LinearLayout>
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="82dp"
+        android:layout_width="64dp"
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center"
         android:background="@drawable/w_gold">
         <TextView android:id="@+id/w_day" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textColor="#3A2A05" android:textSize="13sp" android:text="الجمعة" />
+            android:textColor="#4A360A" android:textSize="11dp" android:maxLines="1" android:includeFontPadding="false" />
         <TextView android:id="@+id/w_hday" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textColor="#1F1603" android:textSize="30sp" android:textStyle="bold" android:includeFontPadding="false"
-            android:text="9" />
+            android:textColor="#1F1603" android:textSize="22dp" android:textStyle="bold" android:maxLines="1"
+            android:includeFontPadding="false" android:layout_marginTop="1dp" android:layout_marginBottom="1dp" />
         <TextView android:id="@+id/w_hmonth" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textColor="#3A2A05" android:textSize="13sp" android:text="رجب" />
+            android:textColor="#4A360A" android:textSize="11dp" android:maxLines="1" android:includeFontPadding="false" />
     </LinearLayout>
 </LinearLayout>
