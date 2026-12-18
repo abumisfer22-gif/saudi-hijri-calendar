@@ -11,7 +11,7 @@
 ## تعديل التطبيق
 واجهة التطبيق كلها في ملف واحد: `app/src/main/assets/index.html`.
 
-## مفتاح توقيع ثابت (اختياري)
-بدون مفتاح ثابت يُوقَّع كل إصدار بمفتاح مختلف، فقد تحتاج إلى حذف النسخة القديمة قبل تثبيت الجديدة.
-لتحديث التطبيق دون حذفه، أضف هذه الأسرار في Settings ← Secrets and variables ← Actions:
-`KEYSTORE_BASE64` و`KEYSTORE_PASSWORD` و`KEY_ALIAS` و`KEY_PASSWORD`.
+## مفتاح التوقيع الثابت
+ليتحدث التطبيق فوق النسخة السابقة دون حذفها، أضف سرّين في Settings ← Secrets and variables ← Actions:
+`KEYSTORE_BASE64` (ملف المفتاح بترميز base64) و`KEYSTORE_PASSWORD` (كلمة مروره).
+احتفظ بنسخة منهما؛ إذا ضاعا لن تتحدث النسخة المثبتة.
