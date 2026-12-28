@@ -217,20 +217,125 @@ nav button{max-width:none;padding:0 4px;font-size:14px;gap:3px}nav svg{width:18p
 .h .r{grid-row:auto;grid-column:2;text-align:start}
 .h .d>span{display:block}.h .d .sep{display:none}
 }
+/* ===== v2 design ===== */
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+header{display:block!important;padding:16px 18px 20px!important;color:#fff;border:0;background:radial-gradient(120% 140% at 0 0,#178a55 0,transparent 55%),linear-gradient(160deg,#0f6a41,#083d26);background-color:#0a4a2e}
+header::before{content:"";position:absolute;inset:0;opacity:.5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.09'%3E%3Crect x='16' y='16' width='24' height='24'/%3E%3Crect x='16' y='16' width='24' height='24' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none}
+header>*{position:relative}
+header .tdy{display:inline-block;font-size:13px;padding:2px 14px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff38;margin-bottom:10px}
+header .ht{padding-inline-end:64px}
+#tH{color:#fff;font-size:22px!important;white-space:normal!important}
+#tG{color:#cfe4d8!important}
+header #th{position:absolute;top:14px;left:16px;width:52px;height:52px;min-height:52px;border-radius:50%;color:#f3cf72;background:radial-gradient(circle at 40% 35%,#1f8a58,#0a4a2e 70%);border:2px solid #d8b157;box-shadow:0 0 0 4px #ffffff10,0 6px 16px #00000050,inset 0 1px 0 #ffffff30}
+header #th svg{width:26px;height:26px;fill:#f3cf72;stroke:#f3cf72;filter:drop-shadow(0 0 6px #f3cf7288)}
+header #th .sun{fill:none}
+#hx{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px 18px 4px}
+#next,#nextS{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 12px!important;border-radius:16px!important;flex-direction:unset!important}
+#next>div,#nextS>div{display:grid;gap:2px;width:auto!important}
+#next strong,#nextS strong{font-size:15px;font-weight:700;line-height:1.35}
+#next b,#nextS b{font-size:20px!important;line-height:1.2!important;white-space:nowrap}
+#next b i,#nextS b i{font-size:14px!important;font-weight:600!important}
+.cic{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.cic svg{width:26px;height:26px;stroke-width:1.5}
+#next .cic{color:var(--gold);background:light-dark(#fff6df,#3a2f14);box-shadow:inset 0 0 0 1px light-dark(#ecd9a3,#4d3f1b)}
+#nextS .cic{color:var(--b);background:light-dark(#eef4ff,#1a2b4a);box-shadow:inset 0 0 0 1px light-dark(#cbdaf5,#2a4170)}
+
+nav{position:fixed!important;z-index:20;left:0;right:0;bottom:0;margin:0 auto!important;max-width:860px;display:grid!important;grid-template-columns:repeat(4,1fr);gap:4px!important;padding:6px 10px calc(6px + env(safe-area-inset-bottom))!important;background:light-dark(#fffffff2,#0f2119f2);backdrop-filter:blur(10px);border-top:1px solid var(--line);border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #0000002a}
+nav button{flex-direction:column;gap:3px!important;min-height:58px;max-width:none!important;font-size:12.5px!important;font-weight:500;color:var(--mute);border-radius:14px!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;position:relative}
+nav button svg{width:25px!important;height:25px!important;stroke-width:1.7}
+nav button[aria-selected=true]{color:var(--g)!important;background:light-dark(#e8f4ed,#173525)!important;font-weight:700}
+nav button[aria-selected=true]::before{content:"";position:absolute;top:-6px;inset-inline:28%;height:3px;border-radius:0 0 3px 3px;background:var(--g)}
+nav button[aria-selected=true] svg{stroke-width:2.1}
+
+.wd{background:none!important;border:0!important;color:var(--mute)!important;font-weight:500!important;height:28px}
+#grid{row-gap:9px}
+.c{min-height:58px;border-radius:14px!important;position:relative;overflow:visible}
+.c .a{font-size:19px;font-weight:700}
+.c.now{background:linear-gradient(180deg,#f2a83a,#d97e0c)!important;border:2px solid #fff3!important;box-shadow:0 0 0 3px light-dark(#f2a83a55,#f2a83a44),0 6px 14px #d97e0c55!important}
+.c.now .a,.c.now .b{color:#fff!important}
+.c .tg0{position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);font-size:10px;line-height:1;padding:3px 7px;border-radius:999px;background:#d97e0c;color:#fff;font-weight:600;white-space:nowrap;box-shadow:0 2px 4px #0003}
+#det{border-radius:18px!important;padding:14px 16px!important;gap:8px!important}
+#det .k{display:flex!important;align-items:center;gap:8px;font-weight:700}
+#det .k svg{color:var(--g)}
+#det .rr:empty{display:none}
+#det .tg span.n{font-size:15px;color:var(--ink)}
+.da{display:flex;gap:8px;flex-wrap:wrap}
+.da button{min-height:40px;border-radius:999px;font-size:14px;display:flex;align-items:center;gap:6px;padding:0 16px;color:var(--ink)}
+.da button svg{width:18px;height:18px;color:var(--g)}
+.key{justify-content:center;font-size:14px;margin-top:14px}
+
+#locB{border-radius:14px;color:var(--gold)}
+#nxP{background:radial-gradient(120% 150% at 100% 0,#178a55,transparent 60%),linear-gradient(160deg,#0f6a41,#083d26)!important;border:1.5px solid #c9a24a!important;border-radius:18px!important;padding:14px 18px!important}
+#nxP small{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-size:13px;padding:3px 12px;border-radius:999px;background:#ffffff1c;border:1px solid #ffffff30;opacity:1!important;color:#e4efe8}
+#nxP small svg{width:15px;height:15px}
+#nxP b{font-size:26px!important}
+#nxP .tm{color:#f3cf72;font-size:26px!important}
+#prL li{grid-template-columns:auto minmax(0,1fr) auto!important;padding:12px 16px!important;border-radius:14px!important}
+#prL li .n{font-weight:600;font-size:16px}
+#prL .pi{width:22px;height:22px;stroke-width:1.7}
+.pi.p0{color:#c9962a}.pi.p1{color:#e08a1e}.pi.p2{color:#d4a017}.pi.p3{color:#e08a1e}.pi.p4{color:#d8602b}.pi.p5{color:#6b5bc9}
+#prL li.past{opacity:.6}
+.h2b{display:flex;align-items:center;gap:8px}.h2b svg{color:var(--gold)}
+#hd{gap:12px!important}
+#hd span{display:grid;gap:4px;justify-items:center;font-size:14px}
+#hd b{font-size:22px!important;padding:2px 18px;border-radius:12px;background:light-dark(#fbf1d6,#33290f);border:1px solid light-dark(#ead39a,#4d3f1b);color:light-dark(#1d2a22,#f3e2b0)!important;min-width:92px}
+
+#conv label{font-size:15px!important}
+.row3 select,.row3 input{border-color:light-dark(#ead7a6,#4d3f1b);border-radius:14px}
+#gIn{border-radius:14px}
+#out{border:1.5px solid light-dark(#dcc07a,#6b5520)!important;border-radius:20px!important;padding:18px 14px!important;gap:6px!important;background:linear-gradient(135deg,light-dark(#e4f1ea,#132d20),light-dark(#fbf4e2,#2a2412))!important;box-shadow:0 6px 18px var(--drop),inset 0 1px 0 var(--hi)!important}
+#out .w{display:flex;align-items:center;gap:12px;color:var(--gold)!important;font-weight:700;font-size:18px}
+#out .w::before,#out .w::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+#out .w::after{transform:scaleX(-1)}
+#out .w span::before,#out .w span::after{content:"❁";font-size:14px;margin:0 8px;opacity:.7}
+#out .k{font-size:28px!important;color:light-dark(#d07a10,#f2a83a)!important}
+#out .k .km{color:var(--g)}
+#out .k2{font-size:19px!important;font-weight:600!important}
+#out .r{justify-self:center;font-size:14px;font-weight:600}
+#out .r.td{display:inline-flex;align-items:center;gap:6px;padding:3px 14px;border-radius:999px;background:light-dark(#fbe7c4,#3d2c10);color:light-dark(#b76a07,#f2b65a)}
+#out .r.td::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.sw{gap:12px!important}
+.sw button{min-height:58px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;line-height:1.3;white-space:nowrap;padding:0 10px}
+.sw button svg{width:24px;height:24px}
+#show{color:var(--g);background:linear-gradient(180deg,light-dark(#f2f9f5,#17352a),light-dark(#e2f1e8,#122b20));border-color:light-dark(#bcdcc9,#24503a)}
+#copy{color:var(--gold);background:linear-gradient(180deg,light-dark(#fffaf0,#332a14),light-dark(#fbefd4,#2b2310));border-color:light-dark(#ecd7a3,#4d3f1b)}
+
+#list{gap:10px}
+.h{border:1px solid var(--line)!important;border-radius:16px;padding:12px 14px!important;background:linear-gradient(180deg,light-dark(#fff,#163024),light-dark(#fafcfb,#112519));box-shadow:inset 0 1px 0 var(--hi),0 3px 8px var(--drop)}
+.h .n{font-size:16px;font-weight:700}
+.h .r{justify-self:start;font-size:13px!important;padding:2px 12px;border-radius:999px;background:var(--gs);color:var(--g)!important;white-space:nowrap}
+.h .r.s{background:var(--bs);color:var(--b)!important}.h .r.o{background:var(--golds);color:var(--gold)!important}
+.h.past .r{background:var(--gs);color:var(--mute)!important}
+@media(min-width:601px){.h .r{justify-self:end}}
+#toast{position:fixed;z-index:30;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#10241a;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;box-shadow:0 6px 18px #0005}
+#toast[hidden]{display:none}
+@media(max-width:600px){
+header{padding:14px 14px 18px!important}
+#tH{font-size:19px!important}
+#hx{padding:12px 14px 2px;gap:8px}
+#next,#nextS{padding:8px 10px!important;gap:6px}
+#next strong,#nextS strong{font-size:14px}
+#next b,#nextS b{font-size:18px!important}
+.cic{width:34px;height:34px}.cic svg{width:22px;height:22px}
+.c{min-height:52px}.c .a{font-size:17px}
+#out .k{font-size:24px!important}
+}
+@media(max-width:360px){.cic{display:none}#next,#nextS{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div id="app">
 <header>
   <button id="th" class="ic" aria-label="الوضع الليلي" title="الوضع النهاري / الليلي"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-  <div><h1 id="tH">—</h1><div id="tG"></div></div>
-  <div id="hx"><div id="next"></div><div id="nextS"></div></div>
+  <span class="tdy">اليوم</span>
+  <div class="ht"><h1 id="tH">—</h1><div id="tG"></div></div>
 </header>
+<div id="hx"><div id="next"></div><div id="nextS"></div></div>
 <nav role="tablist">
-  <button role="tab" id="t-cal" aria-selected="true" data-p="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>التقويم</button>
-  <button role="tab" id="t-pr" aria-selected="false" data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 2.5-4.5 4.6-4.5 7.2V20h9v-9.8C16.5 7.6 15 5.5 12 3z"/><path d="M4 20h16M10 20v-4a2 2 0 0 1 4 0v4"/></svg>الصلاة</button>
-  <button role="tab" id="t-conv" aria-selected="false" data-p="conv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg><span class="lg">تحويل التاريخ</span><span class="sh">التحويل</span></button>
-  <button role="tab" id="t-hol" aria-selected="false" data-p="hol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3.5a8.5 8.5 0 1 0 4.5 13.6A7 7 0 0 1 16 3.5z"/><path d="M17.5 8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="currentColor" stroke="none"/></svg>الإجازات</button>
+  <button role="tab" id="t-cal" aria-selected="true" data-p="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>التقويم</span></button>
+  <button role="tab" id="t-pr" aria-selected="false" data-p="pr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 2.5-4.5 4.6-4.5 7.2V20h9v-9.8C16.5 7.6 15 5.5 12 3z"/><path d="M4 20h16M10 20v-4a2 2 0 0 1 4 0v4"/></svg><span>الصلاة</span></button>
+  <button role="tab" id="t-conv" aria-selected="false" data-p="conv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/></svg><span>التحويل</span></button>
+  <button role="tab" id="t-hol" aria-selected="false" data-p="hol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3.5a8.5 8.5 0 1 0 4.5 13.6A7 7 0 0 1 16 3.5z"/><path d="M17.5 8l.7 1.5 1.6.2-1.2 1.1.3 1.6-1.4-.8-1.4.8.3-1.6-1.2-1.1 1.6-.2z" fill="currentColor" stroke="none"/></svg><span>الإجازات</span></button>
 </nav>
 
 <section class="p" id="p-cal">
@@ -261,7 +366,7 @@ nav button{max-width:none;padding:0 4px;font-size:14px;gap:3px}nav svg{width:18p
   <div id="nxP"></div>
   <ul id="prL"></ul>
   <p class="fine">حسب تقويم أم القرى (الفجر 18.5°، والعشاء بعد المغرب بـ90 دقيقة و120 في رمضان). قد تختلف عن التقويم الرسمي بدقيقة أو دقيقتين.</p>
-  <h2 class="h2b">اتجاه القبلة</h2>
+  <h2 class="h2b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>اتجاه القبلة</h2>
   <div id="qb">
     <svg id="cmp" viewBox="0 0 240 240" role="img" aria-label="بوصلة القبلة">
       <defs>
@@ -285,7 +390,7 @@ nav button{max-width:none;padding:0 4px;font-size:14px;gap:3px}nav svg{width:18p
       <path id="ptr" d="M120 0 L130 15 L110 15 Z" class="ptr"/>
       <circle cx="120" cy="120" r="9" fill="url(#gNdl)"/><circle cx="120" cy="120" r="3.5" fill="#fff"/>
     </svg>
-    <div id="hd"><span>اتجاهك الآن<b id="hNow">—</b></span><span>اتجاه القبلة<b id="hQ">—</b></span></div>
+    <div id="hd"><span>اتجاه القبلة<b id="hQ">—</b></span><span>اتجاهك الآن<b id="hNow">—</b></span></div>
     <div id="qT"></div>
     <div id="qS"></div>
   </div>
@@ -305,10 +410,10 @@ nav button{max-width:none;padding:0 4px;font-size:14px;gap:3px}nav svg{width:18p
         <input id="hY" type="number" inputmode="numeric" min="1350" max="1500" aria-label="السنة الهجرية">
       </div>
     </div>
-    <div id="out"></div>
+    <div id="out" aria-live="polite"></div>
     <div class="sw">
-      <button id="show">عرضه في التقويم</button>
-      <button id="copy">نسخ التاريخ</button>
+      <button id="show"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 15s1.6-2.4 4-2.4 4 2.4 4 2.4-1.6 2.4-4 2.4S8 15 8 15z"/><circle cx="12" cy="15" r=".6" fill="currentColor"/></svg><span>عرضه في التقويم</span></button>
+      <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg><span>نسخ التاريخ</span></button>
     </div>
   </div>
 </section>
@@ -424,15 +529,18 @@ const dur=e=>{const n=Math.round((e.e-e.s)/DAY)+1;return n>1?n+' أيام':'يو
 let S={tab:'cal',mode:'g',gy:gP(TODAY).y,gm:gP(TODAY).m,hy:toH(TODAY).y,hm:toH(TODAY).m,sel:TODAY,yr:gP(TODAY).y};
 const save=()=>window.claude?.hot?.snapshot?.(()=>S);
 
+const ROS='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5M6 6l3.6 3.6M14.4 14.4L18 18M6 18l3.6-3.6M14.4 9.6L18 6"/></svg>',
+PALM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 21c0-4.5.3-8.4 1.4-11.6"/><path d="M14.4 9.4C12.6 6.6 8.8 6.3 6.6 8.2c2.8-.3 5.4.2 7.8 1.2zM14.4 9.4c.6-3 4.4-4.4 6.8-2.6-2.8.1-5 1-6.8 2.6zM14.4 9.4c-3 .3-5.2 2.7-5 5.6 1.4-2.1 3-3.9 5-5.6zM14.4 9.4c2.8.6 4.6 3.2 4.1 6-1-2.3-2.4-4.3-4.1-6z"/><path d="M3 21h18M6 21c1-1.6 2.6-2.4 5-2.4"/></svg>',
+PICO=['<path d="M18 14.5A7 7 0 0 1 9.5 6a7 7 0 1 0 8.5 8.5z"/>','<path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M5 9.5l1.8 1.5M19 9.5L17.2 11M8 21h8"/>','<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>','<circle cx="12" cy="12" r="3.4"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4"/>','<path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 8v3M5 11.5l1.8 1.5M19 11.5L17.2 13M8 20.5h8M10 5l2-2 2 2"/>','<path d="M15 15.5A7 7 0 0 1 6.5 7a7 7 0 1 0 8.5 8.5z"/><path d="M17.5 4l.6 1.4 1.5.2-1.1 1 .3 1.5-1.3-.7-1.3.7.3-1.5-1.1-1 1.5-.2z" fill="currentColor" stroke="none"/>'];
 function hero(){
   $('tH').textContent=WD[gP(TODAY).w]+' '+hStr(TODAY);
   $('tG').textContent=gStr(TODAY)+(cal==='islamic-umalqura'?' · أم القرى':' · هجري حسابي');
   const Y=gP(TODAY).y,nx=[...evYear(Y),...evYear(Y+1)].find(e=>e.off&&e.e>=TODAY);
   if(!nx){$('next').hidden=true;return}
   const d=Math.round((nx.s-TODAY)/DAY);
-  $('next').innerHTML=`<b>${d<=0?'الآن':d+'<i> يوماً</i>'}</b><div><strong>${nx.name}</strong><small>${gStr(nx.s)}</small></div>`;
+  $('next').innerHTML=`<div><strong>${nx.name}</strong><b>${d<=0?'الآن':d+'<i> '+(d>2&&d<11?'أيام':'يوماً')+'</i>'}</b></div><span class="cic">${ROS}</span>`;
   const ns=[...evYear(Y),...evYear(Y+1)].find(e=>e.sch&&e.brk&&e.e>=TODAY);
-  if(ns){const d2=Math.round((ns.s-TODAY)/DAY);$('nextS').innerHTML=`<b>${d2<=0?'الآن':d2+'<i> يوماً</i>'}</b><div><strong>${ns.name.replace(' المدرسية','')}</strong><small>مدرسية · ${gStr(ns.s)}</small></div>`}else $('nextS').hidden=true;
+  if(ns){const d2=Math.round((ns.s-TODAY)/DAY);$('nextS').innerHTML=`<div><strong>${ns.name.replace(' المدرسية','')}</strong><b>${d2<=0?'الآن':d2+'<i> '+(d2>2&&d2<11?'أيام':'يوماً')+'</i>'}</b></div><span class="cic">${PALM}</span>`}else $('nextS').hidden=true;
   return nx;
 }
 
@@ -457,7 +565,7 @@ function grid(){
     const off=ev.some(e=>e.off),sch=!off&&ev.some(e=>e.sch&&e.brk),occ=!off&&!sch&&ev.length;
     const big=S.mode==='g'?g.d:hh.d,small=S.mode==='g'?hh.d:g.d;
     const cls=['c',g.w>4?'we':'',off?'off':'',sch?'sch':'',occ?'occ':'',t===TODAY?'now':'',t===S.sel?'sel':''].join(' ');
-    h+=`<button class="${cls}" data-t="${t}" aria-label="${WD[g.w]} ${hStr(t)} ${gStr(t)} ${ev.map(e=>e.name).join('، ')}"><span class="a">${big}</span><span class="b">${small}</span></button>`;
+    h+=`<button class="${cls}" data-t="${t}" aria-label="${WD[g.w]} ${hStr(t)} ${gStr(t)} ${ev.map(e=>e.name).join('، ')}"><span class="a">${big}</span><span class="b">${small}</span>${t===TODAY?'<span class="tg0">اليوم</span>':''}</button>`;
   }
   $('grid').innerHTML=h;
   $('mev').innerHTML=[...seen.values()].map(e=>`<li><i class="${kind(e)}"></i>${e.name}${e.off||e.brk&&e.e>e.s?' · '+dur(e):''}<span>${S.mode==='g'?gStr(e.s):hStr(e.s)}</span></li>`).join('');
@@ -469,11 +577,11 @@ function fillConv(t){const g=gP(t),h=toH(t);$('gIn').value=`${g.y}-${pad(g.m+1)}
 function out(t,msg){
   if(t==null){$('out').innerHTML=`<span class="w">${msg}</span>`;return}
   const ev=dayEv(t);
-  $('out').innerHTML=`<span class="w">${WD[gP(t).w]}</span><div class="k">${hStr(t)}</div><div class="k2">${gStr(t)}</div>${ev.map(e=>`<span class="ev">${e.name}</span>`).join('')}<span class="r">${rem(t)}</span>`;
+  $('out').innerHTML=`<span class="w"><span>${WD[gP(t).w]}</span></span><div class="k">${hStr(t).replace(/^(\d+ \S+)/,'<span class="km">$1</span>')}</div><div class="k2">${gStr(t)}</div>${ev.map(e=>`<span class="ev">${e.name}</span>`).join('')}<span class="r${t===TODAY?' td':''}">${rem(t)}</span>`;
 }
 function det(){
   const t=S.sel,g=gP(t),ev=dayEv(t);
-  $('det').innerHTML=`<div><span class="k">${WD[g.w]} ${hStr(t)}</span><span class="gg">${gStr(t)}</span></div><div class="tg">${ev.length?ev.map(e=>`<span class="${kind(e)}">${e.name}${e.e>e.s?' · '+dur(e):''}</span>`).join(''):'<span class="n">لا توجد إجازة أو مناسبة في هذا اليوم</span>'}</div><span class="rr">${rem(t)}</span>`;
+  $('det').innerHTML=`<div><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${WD[g.w]} ${hStr(t)}</span><span class="gg">${gStr(t)}</span></div><div class="tg">${ev.length?ev.map(e=>`<span class="${kind(e)}">${e.name}${e.e>e.s?' · '+dur(e):''}</span>`).join(''):'<span class="n">لا توجد إجازة أو مناسبة في هذا اليوم</span>'}</div><span class="rr">${t===TODAY?'':rem(t)}</span><div class="da"><button data-a="rem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>إضافة تذكير</button><button data-a="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>مشاركة</button></div>`;
 }
 function rerender(){evc.clear();hero();grid();hol();out(S.sel);det();edList()}
 function select(t,move){
@@ -491,7 +599,7 @@ function hol(){
     const many=e.e>e.s,past=e.e<TODAY;
     const A=toH(e.s),B=toH(e.e),hd=!many?hStr(e.s):A.m===B.m?`${A.d}–${hStr(e.e)}`:`${A.d} ${hN(A.m)}${A.y!==B.y?' '+A.y+'هـ':''} – ${hStr(e.e)}`;
     const gd=many?`${gP(e.s).d} ${gN(gP(e.s).m)} – ${gStr(e.e)}`:`${WD[gP(e.s).w]} ${gStr(e.s)}`;
-    return `<div class="h${past?' past':''}"><span class="dot ${kind(e)}"></span><span class="n">${e.name}<em>${e.off?'إجازة رسمية · '+dur(e):e.sch?(e.brk?'إجازة مدرسية · '+dur(e):'مدرسي'):'مناسبة'}${e.note?' · '+e.note:''}</em></span><span class="d"><span>${hd}</span><span class="sep"> · </span><span>${gd}</span></span><span class="r">${past?'انتهت':e.s<=TODAY?'الآن':rem(e.s)}</span></div>`;
+    return `<div class="h${past?' past':''}"><span class="dot ${kind(e)}"></span><span class="n">${e.name}<em>${e.off?'إجازة رسمية · '+dur(e):e.sch?(e.brk?'إجازة مدرسية · '+dur(e):'مدرسي'):'مناسبة'}${e.note?' · '+e.note:''}</em></span><span class="d"><span>${hd}</span><span class="sep"> · </span><span>${gd}</span></span><span class="r ${kind(e)}">${past?'انتهت':e.s<=TODAY?'الآن':rem(e.s)}</span></div>`;
   }).join('');
 }
 
@@ -510,7 +618,19 @@ $('gIn').addEventListener('change',()=>{const v=$('gIn').value.split('-').map(Nu
 const hChange=()=>{const y=+$('hY').value,m=+$('hM').value,d=+$('hD').value;if(!(y>=1350&&y<=1500)){out(null,'أدخل سنة هجرية بين 1350 و 1500');return}const t=hToG(y,m,d);if(t==null||toH(t).d!==d){out(null,`شهر ${hN(m)} ${y}هـ عدد أيامه ${hLen(y,m)} يوماً`);return}select(t,true)};
 ['hD','hM','hY'].forEach(i=>$(i).addEventListener('change',hChange));
 $('show').onclick=()=>{select(S.sel,true);tab('cal')};
-$('copy').onclick=async()=>{const txt=`${WD[gP(S.sel).w]} ${hStr(S.sel)} الموافق ${gStr(S.sel)}`;try{await navigator.clipboard.writeText(txt);$('copy').textContent='تم النسخ'}catch{$('copy').textContent='تعذّر النسخ'}setTimeout(()=>$('copy').textContent='نسخ التاريخ',1500)};
+$('copy').onclick=async()=>{const txt=dayTxt(S.sel);try{await navigator.clipboard.writeText(txt);toast('نُسخ التاريخ')}catch{toast('تعذّر النسخ')}};
+function toast(m){const e=$('toast');e.textContent=m;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2200)}
+const dayTxt=t=>{const ev=dayEv(t);return `${WD[gP(t).w]} ${hStr(t)} الموافق ${gStr(t)}${ev.length?'\n'+ev.map(e=>e.name).join('، '):''}`};
+async function shareDay(t){const txt=dayTxt(t);
+  if(window.AndroidApp?.share){AndroidApp.share(txt);return}
+  if(navigator.share){try{await navigator.share({text:txt});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(txt);toast('نُسخ نص اليوم للمشاركة')}catch{toast('تعذّرت المشاركة')}}
+function remindDay(t){const ev=dayEv(t),title=ev.length?ev[0].name:'تذكير · '+hStr(t),desc=dayTxt(t);
+  if(window.AndroidApp?.remind){AndroidApp.remind(title,desc,t);return}
+  const g=gP(t),n=gP(t+DAY),f=x=>`${x.y}${pad(x.m+1)}${pad(x.d)}`;
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//hijri-calendar//ar','BEGIN:VEVENT','UID:'+t+'@hijri','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+f(g),'DTEND;VALUE=DATE:'+f(n),'SUMMARY:'+title,'DESCRIPTION:'+desc.replace(/\n/g,'\\n'),'BEGIN:VALARM','TRIGGER:-PT15H','ACTION:DISPLAY','DESCRIPTION:'+title,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);a.download='reminder.ics';document.body.append(a);a.click();a.remove();toast('افتح الملف لإضافته إلى تقويم جوالك')}
+$('det').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;b.dataset.a==='rem'?remindDay(S.sel):shareDay(S.sel)});
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.f=b.dataset.f;hol();save()});
 $('yp').onclick=()=>{S.yr--;hol();save()};
 $('yn').onclick=()=>{S.yr++;hol();save()};
@@ -591,8 +711,8 @@ function renderPr(){
   $('city').value=CITIES.some(c=>c[0]===LOC.name)?LOC.name:'';
   let nx=T.find(x=>!x.sr&&x.ms>now);if(!nx){nx=prayTimes(TODAY+DAY,LOC.lat,LOC.lng)[0];nx={...nx,tom:1}}
   const m=Math.max(0,Math.round((nx.ms-now)/60e3)),hh=Math.floor(m/60),mm=m%60;
-  $('nxP').innerHTML=`<small>الصلاة القادمة</small><b>${nx.n}</b><span class="tm">${fmtT(nx.ms)}</span><span class="cd2">بعد ${hh?hh+' ساعة و':''}${mm} دقيقة${nx.tom?' (غداً)':''}</span>`;
-  $('prL').innerHTML=T.map(x=>`<li class="${x.ms<=now?'past':''}${x===nx?' nx':''}${x.sr?' sr':''}"><i></i><span class="n">${x.n}</span><span class="t">${fmtT(x.ms)}</span></li>`).join('');
+  $('nxP').innerHTML=`<small><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>الصلاة القادمة</small><b>${nx.n}</b><span class="tm">${fmtT(nx.ms)}</span><span class="cd2">بعد ${hh?hh+' ساعة و':''}${mm} دقيقة${nx.tom?' (غداً)':''}</span>`;
+  $('prL').innerHTML=T.map((x,k)=>`<li class="${x.ms<=now?'past':''}${x===nx?' nx':''}${x.sr?' sr':''}"><svg class="pi p${k}" viewBox="0 0 24 24" aria-hidden="true">${PICO[k]||''}</svg><span class="n">${x.n}</span><span class="t">${fmtT(x.ms)}</span></li>`).join('');
   const b=qibla(LOC.lat,LOC.lng),d=Math.round(km(LOC.lat,LOC.lng,KA[0],KA[1]));
   $('kb').setAttribute('transform',`rotate(${b.toFixed(1)} 120 120)`);
   $('qT').textContent=`القبلة ${Math.round(b)}° من الشمال باتجاه ${DIRS[Math.round(b/45)%8]} · تبعد عنك الكعبة ${d.toLocaleString('en')} كم`;
@@ -649,5 +769,6 @@ const start=d=>{const nx=hero();if(d&&d.sel)S={...S,...d};else if(nx)S.yr=gP(nx.
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
+<div id="toast" role="status" hidden></div>
 </body>
 </html>

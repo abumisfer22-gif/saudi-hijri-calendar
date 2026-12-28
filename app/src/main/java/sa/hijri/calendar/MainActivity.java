@@ -78,6 +78,32 @@ public class MainActivity extends Activity {
         // Lets the page hand its chosen location to the home-screen widget.
         web.addJavascriptInterface(new Object() {
             @JavascriptInterface
+            public void share(String text) {
+                runOnUiThread(() -> {
+                    Intent i = new Intent(Intent.ACTION_SEND);
+                    i.setType("text/plain");
+                    i.putExtra(Intent.EXTRA_TEXT, text);
+                    try { startActivity(Intent.createChooser(i, "مشاركة")); } catch (Exception ignored) {}
+                });
+            }
+            @JavascriptInterface
+            public void remind(String title, String desc, double dayUtcMs) {
+                runOnUiThread(() -> {
+                    long ms = (long) dayUtcMs;
+                    Intent i = new Intent(Intent.ACTION_INSERT)
+                            .setData(android.provider.CalendarContract.Events.CONTENT_URI)
+                            .putExtra(android.provider.CalendarContract.Events.TITLE, title)
+                            .putExtra(android.provider.CalendarContract.Events.DESCRIPTION, desc)
+                            .putExtra(android.provider.CalendarContract.EXTRA_EVENT_ALL_DAY, true)
+                            .putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, ms)
+                            .putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, ms + 86400000L)
+                            .putExtra(android.provider.CalendarContract.Events.HAS_ALARM, 1);
+                    try { startActivity(i); } catch (Exception e) {
+                        android.widget.Toast.makeText(MainActivity.this, "لا يوجد تطبيق تقويم على الجهاز", android.widget.Toast.LENGTH_SHORT).show();
+                    }
+                });
+            }
+            @JavascriptInterface
             public void saveLocation(double lat, double lng, String name) {
                 if (Double.isNaN(lat) || Double.isNaN(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return;
                 SharedPreferences.Editor e = getSharedPreferences(PrayerWidget.PREFS, MODE_PRIVATE).edit();
