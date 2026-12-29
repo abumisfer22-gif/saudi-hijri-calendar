@@ -157,6 +157,7 @@ public class MainActivity extends Activity {
 
         Adhan.channels(this);
         Adhan.schedule(this);
+        DateWidget.refreshAll(this);
         setContentView(web);
         if (state != null) web.restoreState(state);
         else web.loadUrl("https://" + HOST + "/assets/index.html");

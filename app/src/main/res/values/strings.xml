@@ -2,4 +2,6 @@
     <string name="app_name">التقويم الهجري</string>
     <string name="widget_name">مواقيت الصلاة</string>
     <string name="widget_desc">التاريخ الهجري والصلاة القادمة</string>
+    <string name="date_widget_name">التاريخ اليوم</string>
+    <string name="date_widget_desc">التاريخ الهجري والميلادي لليوم</string>
 </resources>

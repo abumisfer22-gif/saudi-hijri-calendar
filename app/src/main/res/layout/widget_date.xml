@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/d_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="ltr"
+    android:orientation="horizontal"
+    android:background="@drawable/w_bg">
+
+    <LinearLayout
+        android:layout_width="64dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/w_gold">
+        <TextView android:id="@+id/d_hday" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#1F1603" android:textSize="24dp" android:textStyle="bold" android:maxLines="1"
+            android:includeFontPadding="false" />
+        <TextView android:id="@+id/d_hmon_s" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#4A360A" android:textSize="11dp" android:maxLines="1" android:includeFontPadding="false"
+            android:layout_marginTop="2dp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_vertical|right"
+        android:paddingLeft="10dp"
+        android:paddingRight="14dp">
+        <TextView android:id="@+id/d_wday" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#B8D6C4" android:textSize="12dp" android:maxLines="1" android:includeFontPadding="false" />
+        <TextView android:id="@+id/d_hijri" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#FFFFFF" android:textSize="16dp" android:textStyle="bold" android:maxLines="1"
+            android:includeFontPadding="false" android:layout_marginTop="3dp" android:layout_marginBottom="3dp" />
+        <TextView android:id="@+id/d_greg" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textColor="#F3D27C" android:textSize="12dp" android:maxLines="1" android:includeFontPadding="false" />
+    </LinearLayout>
+</LinearLayout>

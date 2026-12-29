@@ -23,3 +23,6 @@
 ## الحقوق
 © 2026 محمد القحطاني — جميع الحقوق محفوظة.
 للتواصل: abumisfer22@gmail.com
+
+## الخطوط
+خطا Readex Pro وNoto Kufi Arabic مضمّنان في التطبيق، وهما مرخّصان برخصة SIL Open Font License 1.1.

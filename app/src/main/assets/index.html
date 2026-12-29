@@ -6,8 +6,20 @@
 <meta name="theme-color" content="#0c4a30">
 <title>التقويم الهجري والميلادي</title>
 <meta name="claude:search" content="تقويم سعودي يعرض التاريخ الهجري (أم القرى) والميلادي معاً، مع الإجازات الرسمية والإجازات المدرسية والمناسبات، مع مواقيت الصلاة واتجاه القبلة وتفاصيل اليوم عند لمسه وتحديث الإجازات المدرسية لكل عام في المملكة العربية السعودية ومحوّل تاريخ بين الهجري والميلادي. Saudi Hijri and Gregorian calendar app with official holidays, countdown and a date converter. بطاقة بتبويبات ووضع نهاري وليلي على خلفية خضراء بزخرفة هندسية.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: 'Noto Kufi Arabic'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/notokufiarabic-arabic-0.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face { font-family: 'Noto Kufi Arabic'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/notokufiarabic-latin-1.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face { font-family: 'Noto Kufi Arabic'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/notokufiarabic-arabic-0.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face { font-family: 'Noto Kufi Arabic'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/notokufiarabic-latin-1.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/readexpro-arabic-2.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/readexpro-latin-3.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/readexpro-arabic-2.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/readexpro-latin-3.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/readexpro-arabic-2.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/readexpro-latin-3.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/readexpro-arabic-2.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face { font-family: 'Readex Pro'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/readexpro-latin-3.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+</style>
 <style>
 :root{color-scheme:light dark;--page:light-dark(#0c4a30,#06150e);--card:light-dark(#ffffff,#0f2119);--ink:light-dark(#10241a,#e6efe9);--mute:light-dark(#6b7c72,#93a89b);--g:light-dark(#0a7a46,#35b97a);--gs:light-dark(#e9f4ee,#16301f);--line:light-dark(#e3ebe6,#1f3a2b);--gold:light-dark(#b38a1e,#dcb75a);--golds:light-dark(#fbf4e0,#2b2412);--b:light-dark(#2563c9,#7aa7f0);--bs:light-dark(#e8f0fc,#14233d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -439,6 +451,21 @@ details,#miss{font-size:13.5px}#cr{font-size:12.5px}
 .verT{text-align:center;font-size:11px;color:var(--mute);margin-top:14px}
 #adhOn:disabled+span{opacity:.5}
 #adh{margin:0 0 12px!important}
+.c .fz{position:absolute;top:4px;left:5px;width:6px;height:6px;border-radius:50%;background:#8a6ad8;box-shadow:0 0 0 1.5px light-dark(#fff,#163024)}
+.c.now .fz{background:#fff}
+.dot.f{background:linear-gradient(180deg,#a68bf0,#7b5cc9)!important;border-radius:50%!important}
+#det .tg span.f{background:light-dark(#efe9fc,#2a2145);color:light-dark(#6a4fc0,#b9a6f5)}
+#diff{grid-column:1/-1;border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;background:linear-gradient(180deg,light-dark(#fff,#163024),light-dark(#f7faf8,#112519));box-shadow:inset 0 1px 0 var(--hi),0 3px 10px var(--drop);margin-top:6px}
+#diff h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}#diff h3 svg{color:var(--gold)}
+#diff label{display:grid;gap:4px;font-size:13px;color:var(--mute)}#diff small{font-size:11.5px;color:var(--gold);min-height:1em}
+#dQ{display:flex;gap:6px;flex-wrap:wrap}#dQ button{min-height:34px;font-size:13px;border-radius:999px;padding:0 14px}
+#dQ button[data-q=age]{color:var(--g);font-weight:600}
+#dOut{display:grid;gap:6px}#dOut:empty{display:none}
+#dOut .dn{text-align:center;padding:8px;border-radius:14px;background:linear-gradient(135deg,light-dark(#e4f1ea,#132d20),light-dark(#fbf4e2,#2a2412));border:1px solid light-dark(#dcc07a,#6b5520);font-size:15px}
+#dOut .dn b{font-size:26px;color:var(--g);font-family:"Noto Kufi Arabic","Readex Pro",sans-serif}#dOut .dn small{display:block;color:var(--mute);font-size:11px}
+#dOut .dr{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:6px 4px;border-bottom:1px dashed var(--line);font-size:13px}#dOut .dr:last-child{border:0}
+#dOut .dr span{color:var(--mute);flex:none}#dOut .dr b{text-align:end;font-weight:600}
+@media(max-width:600px){#diff .r2 input{font-size:13px;padding:0 6px}#dOut .dr{font-size:12.5px}}
 @media(max-width:360px){.cic{display:none}#next,#nextS{grid-template-columns:1fr}}
 </style>
 </head>
@@ -473,7 +500,7 @@ details,#miss{font-size:13.5px}#cr{font-size:12.5px}
   </div>
   <div id="grid"></div>
   <div id="det" aria-live="polite"></div>
-  <div class="key"><span><i class="dot"></i>إجازة رسمية</span><span><i class="dot s"></i>إجازة مدرسية</span><span><i class="dot o"></i>مناسبة</span></div>
+  <div class="key"><span><i class="dot"></i>إجازة رسمية</span><span><i class="dot s"></i>إجازة مدرسية</span><span><i class="dot o"></i>مناسبة</span><span><i class="dot f"></i>صيام مستحب</span></div>
   <ul id="mev"></ul>
 </section>
 
@@ -563,6 +590,12 @@ details,#miss{font-size:13.5px}#cr{font-size:12.5px}
     <div class="sw">
       <button id="show"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 15s1.6-2.4 4-2.4 4 2.4 4 2.4-1.6 2.4-4 2.4S8 15 8 15z"/><circle cx="12" cy="15" r=".6" fill="currentColor"/></svg><span>عرضه في التقويم</span></button>
       <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg><span>نسخ التاريخ</span></button>
+    </div>
+    <div id="diff">
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h8"/></svg>الفرق بين تاريخين</h3>
+      <div class="r2"><label>من<input type="date" id="dA" min="1931-01-01" max="2076-12-31"><small id="dAh"></small></label><label>إلى<input type="date" id="dB" min="1931-01-01" max="2076-12-31"><small id="dBh"></small></label></div>
+      <div id="dQ"><button data-q="age">احسب عمري</button><button data-q="swap">تبديل</button><button data-q="today">من اليوم</button></div>
+      <div id="dOut" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -673,6 +706,17 @@ function evYear(Y){
 const dayEv=t=>evYear(gP(t).y).filter(e=>t>=e.s&&t<=e.e);
 const rem=t=>{const d=Math.round((t-TODAY)/DAY);return d===0?'اليوم':d===1?'غداً':d>0?`بعد ${d} يوماً`:`قبل ${-d} يوماً`};
 const kind=e=>e.off?'':e.sch?'s':'o';
+function fastOf(t){const h=toH(t),w=gP(t).w,r=[];
+  const haram=(h.m===10&&h.d===1)||(h.m===12&&h.d>=10&&h.d<=13);
+  if(h.m===9||haram)return {list:r,mark:false};
+  if(h.m===12&&h.d===9)r.push('صيام يوم عرفة');
+  if(h.m===1&&h.d===9)r.push('صيام تاسوعاء');
+  if(h.m===1&&h.d===10)r.push('صيام عاشوراء');
+  if(h.d>=13&&h.d<=15)r.push('الأيام البيض');
+  const mark=r.length>0;
+  if(h.m===10)r.push('ست من شوال');
+  if(w===1)r.push('صيام الاثنين');if(w===4)r.push('صيام الخميس');
+  return {list:r,mark}}
 const dur=e=>{const n=Math.round((e.e-e.s)/DAY)+1;return n>1?n+' أيام':'يوم واحد'};
 
 let S={tab:'cal',mode:'g',gy:gP(TODAY).y,gm:gP(TODAY).m,hy:toH(TODAY).y,hm:toH(TODAY).m,sel:TODAY,yr:gP(TODAY).y};
@@ -714,7 +758,7 @@ function grid(){
     const off=ev.some(e=>e.off),sch=!off&&ev.some(e=>e.sch&&e.brk),occ=!off&&!sch&&ev.length;
     const big=S.mode==='g'?g.d:hh.d,small=S.mode==='g'?hh.d:g.d;
     const cls=['c',g.w>4?'we':'',off?'off':'',sch?'sch':'',occ?'occ':'',t===TODAY?'now':'',t===S.sel?'sel':''].join(' ');
-    h+=`<button class="${cls}" data-t="${t}" aria-label="${WD[g.w]} ${hStr(t)} ${gStr(t)} ${ev.map(e=>e.name).join('، ')}"><span class="a">${big}</span><span class="b">${small}</span>${t===TODAY?'<span class="tg0">اليوم</span>':''}</button>`;
+    h+=`<button class="${cls}" data-t="${t}" aria-label="${WD[g.w]} ${hStr(t)} ${gStr(t)} ${ev.map(e=>e.name).join('، ')}"><span class="a">${big}</span><span class="b">${small}</span>${fastOf(t).mark?'<i class="fz" aria-hidden="true"></i>':''}${t===TODAY?'<span class="tg0">اليوم</span>':''}</button>`;
   }
   $('grid').innerHTML=h;
   $('mev').innerHTML=[...seen.values()].map(e=>`<li><i class="${kind(e)}"></i>${e.name}${e.off||e.brk&&e.e>e.s?' · '+dur(e):''}<span>${S.mode==='g'?gStr(e.s):hStr(e.s)}</span></li>`).join('');
@@ -730,7 +774,7 @@ function out(t,msg){
 }
 function det(){
   const t=S.sel,g=gP(t),ev=dayEv(t);
-  $('det').innerHTML=`<div><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${WD[g.w]} ${hStr(t)}<span class="gg"> · ${gStr(t).replace(/ \(\d+\)/,'')}</span></span></div><div class="row"><div class="tg">${ev.length?ev.map(e=>`<span class="${kind(e)}">${e.name}${e.e>e.s?' · '+dur(e):''}</span>`).join(''):'<span class="n">لا توجد إجازة أو مناسبة في هذا اليوم</span>'}</div><div class="da"><button data-a="rem" aria-label="إضافة تذكير" title="إضافة تذكير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button data-a="shr" aria-label="مشاركة" title="مشاركة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div></div><span class="rr">${t===TODAY?'':rem(t)}</span>`;
+  $('det').innerHTML=`<div><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${WD[g.w]} ${hStr(t)}<span class="gg"> · ${gStr(t).replace(/ \(\d+\)/,'')}</span></span></div><div class="row"><div class="tg">${(ev.length||fastOf(t).list.length)?ev.map(e=>`<span class="${kind(e)}">${e.name}${e.e>e.s?' · '+dur(e):''}</span>`).join('')+fastOf(t).list.map(x=>`<span class="f">${x}</span>`).join(''):'<span class="n">لا توجد إجازة أو مناسبة في هذا اليوم</span>'}</div><div class="da"><button data-a="rem" aria-label="إضافة تذكير" title="إضافة تذكير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button data-a="shr" aria-label="مشاركة" title="مشاركة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div></div><span class="rr">${t===TODAY?'':rem(t)}</span>`;
 }
 function rerender(){evc.clear();hero();grid();hol();out(S.sel);det();edList()}
 function select(t,move){
@@ -763,6 +807,27 @@ $('today').onclick=()=>select(TODAY,true);
 $('mG').onclick=()=>{S.mode='g';const g=gP(S.sel);S.gy=g.y;S.gm=g.m;grid();save()};
 $('mH').onclick=()=>{S.mode='h';const h=toH(S.sel);S.hy=h.y;S.hm=h.m;grid();save()};
 $('grid').onclick=e=>{const b=e.target.closest('[data-t]');if(b)select(+b.dataset.t,false)};
+const pd=v=>{const a=(v||'').split('-').map(Number);return a.length===3&&a[0]>1900?gU(a[0],a[1]-1,a[2]):null};
+const fd=t=>{const g=gP(t);return `${g.y}-${pad(g.m+1)}-${pad(g.d)}`};
+function plu(n,f){return n===1?f[0]:n===2?f[1]:n>=3&&n<=10?`${n} ${f[2]}`:`${n} ${f[3]}`}
+const UY=['سنة واحدة','سنتان','سنوات','سنة'],UM=['شهر واحد','شهران','أشهر','شهراً'],UD=['يوم واحد','يومان','أيام','يوماً'];
+function ymd(y,m,d){const p=[];if(y)p.push(plu(y,UY));if(m)p.push(plu(m,UM));if(d)p.push(plu(d,UD));return p.join(' و')||'نفس اليوم'}
+function diffG(a,b){const A=gP(a),B=gP(b);let y=B.y-A.y,m=B.m-A.m,d=B.d-A.d;if(d<0){m--;d+=gP(gU(B.y,B.m,0)).d}if(m<0){y--;m+=12}return ymd(y,m,d)}
+function diffH(a,b){const A=toH(a),B=toH(b);let y=B.y-A.y,m=B.m-A.m,d=B.d-A.d;if(d<0){m--;const pm=B.m===1?12:B.m-1,py=B.m===1?B.y-1:B.y;d+=hLen(py,pm)}if(m<0){y--;m+=12}return ymd(y,m,d)}
+function diffUI(){let a=pd($('dA').value),b=pd($('dB').value);$('dAh').textContent=a!=null?hStr(a):'';$('dBh').textContent=b!=null?hStr(b):'';
+  if(a==null||b==null){$('dOut').innerHTML='';return}
+  const neg=b<a;if(neg)[a,b]=[b,a];const n=Math.round((b-a)/DAY);
+  $('dOut').innerHTML=`<div class="dn"><b>${n.toLocaleString('en')}</b> ${n===1?'يوم':n===2?'يومان':n>=3&&n<=10?'أيام':'يوماً'}${neg?' <small>(التاريخ الثاني قبل الأول)</small>':''}</div>
+  <div class="dr"><span>بالميلادي</span><b>${diffG(a,b)}</b></div><div class="dr"><span>بالهجري</span><b>${diffH(a,b)}</b></div>
+  <div class="dr"><span>بالأسابيع</span><b>${n>=7?plu(Math.floor(n/7),['أسبوع واحد','أسبوعان','أسابيع','أسبوعاً'])+(n%7?' و'+plu(n%7,UD):''):plu(n,UD)}</b></div>`}
+$('dA').value=fd(TODAY);$('dB').value=fd(TODAY+30*DAY);
+$('dA').addEventListener('change',diffUI);$('dB').addEventListener('change',diffUI);
+$('dQ').onclick=e=>{const q=e.target.closest('[data-q]')?.dataset.q;if(!q)return;
+  if(q==='swap'){const x=$('dA').value;$('dA').value=$('dB').value;$('dB').value=x}
+  if(q==='today'){$('dA').value=fd(TODAY)}
+  if(q==='age'){$('dB').value=fd(TODAY);if(pd($('dA').value)>=TODAY)$('dA').value='';$('dA').focus();if($('dA').showPicker)try{$('dA').showPicker()}catch{}}
+  diffUI()};
+diffUI();
 $('gIn').addEventListener('change',()=>{const v=$('gIn').value.split('-').map(Number);if(v.length===3&&v[0]>1900)select(gU(v[0],v[1]-1,v[2]),true)});
 const hChange=()=>{const y=+$('hY').value,m=+$('hM').value,d=+$('hD').value;if(!(y>=1350&&y<=1500)){out(null,'أدخل سنة هجرية بين 1350 و 1500');return}const t=hToG(y,m,d);if(t==null||toH(t).d!==d){out(null,`شهر ${hN(m)} ${y}هـ عدد أيامه ${hLen(y,m)} يوماً`);return}select(t,true)};
 ['hD','hM','hY'].forEach(i=>$(i).addEventListener('change',hChange));
