@@ -42,4 +42,27 @@
 
     <LinearLayout android:id="@+id/m_grid" android:layout_width="match_parent" android:layout_height="0dp"
         android:layout_weight="1" android:orientation="vertical" />
+
+    <LinearLayout android:id="@+id/m_pr" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:layoutDirection="rtl" android:gravity="center_vertical"
+        android:layout_marginTop="6dp" android:paddingLeft="4dp" android:paddingRight="4dp">
+        <TextView android:id="@+id/m_pl" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="الصلاة القادمة" android:textColor="#B8D6C4" android:textSize="10dp" android:maxLines="1"
+            android:includeFontPadding="false" />
+        <TextView android:id="@+id/m_pn" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="6dp" android:textColor="#FFFFFF" android:textSize="13dp" android:textStyle="bold"
+            android:maxLines="1" android:includeFontPadding="false" />
+        <TextView android:id="@+id/m_pt" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="5dp" android:textColor="#B8D6C4" android:textSize="11dp" android:maxLines="1"
+            android:includeFontPadding="false" />
+        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <Chronometer android:id="@+id/m_left" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:format="بعد %s" android:textColor="#F3D27C" android:textSize="13dp" android:textStyle="bold"
+            android:maxLines="1" android:includeFontPadding="false" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/m_bar"
+        style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="match_parent" android:layout_height="5dp"
+        android:layout_marginTop="5dp" android:layoutDirection="rtl"
+        android:max="1000" android:progressDrawable="@drawable/w_progress" />
 </LinearLayout>

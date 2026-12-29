@@ -171,6 +171,7 @@ public class MainActivity extends Activity {
                 e.putString("name", name == null ? "" : name);
                 e.apply();
                 PrayerWidget.refreshAll(getApplicationContext());
+                MonthWidget.refreshAll(getApplicationContext());
                 Adhan.schedule(getApplicationContext());
             }
         }, "AndroidApp");

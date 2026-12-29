@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.icu.util.IslamicCalendar;
+import android.os.SystemClock;
 import android.view.View;
 import android.widget.RemoteViews;
 
@@ -30,9 +31,8 @@ public class MonthWidget extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
-        prefs(ctx).edit().putInt("m_off", 0).apply(); // back to the current month on each refresh
         push(ctx, mgr, ids);
-        scheduleMidnight(ctx);
+        scheduleNext(ctx);
     }
 
     @Override
@@ -64,7 +64,7 @@ public class MonthWidget extends AppWidgetProvider {
         int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, MonthWidget.class));
         if (ids.length == 0) return;
         push(ctx, mgr, ids);
-        scheduleMidnight(ctx);
+        scheduleNext(ctx);
     }
 
     static void saveHolidays(Context ctx, String json) {
@@ -94,15 +94,17 @@ public class MonthWidget extends AppWidgetProvider {
         return PendingIntent.getBroadcast(ctx, 5, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    private static void scheduleMidnight(Context ctx) {
+    /** Wake at the next prayer (countdown rolls over) or just after midnight (new day / month). */
+    private static void scheduleNext(Context ctx) {
         Calendar c = Calendar.getInstance();
         c.add(Calendar.DAY_OF_MONTH, 1);
         c.set(Calendar.HOUR_OF_DAY, 0);
         c.set(Calendar.MINUTE, 0);
         c.set(Calendar.SECOND, 10);
         c.set(Calendar.MILLISECOND, 0);
+        long at = Math.min(c.getTimeInMillis(), PrayerInfo.now(ctx).nextMs + 2000);
         ((AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE))
-                .setWindow(AlarmManager.RTC, c.getTimeInMillis(), 5 * 60_000L, tick(ctx));
+                .setWindow(AlarmManager.RTC, at, 30_000L, tick(ctx));
     }
 
     private static IslamicCalendar hijri(long t) {
@@ -140,6 +142,10 @@ public class MonthWidget extends AppWidgetProvider {
     static RemoteViews views(Context ctx) {
         SharedPreferences p = prefs(ctx);
         boolean hMode = p.getBoolean("m_hijri", false);
+        // A browsed month goes back to the current one when the day changes.
+        Calendar now0 = Calendar.getInstance();
+        int dayKey = now0.get(Calendar.YEAR) * 1000 + now0.get(Calendar.DAY_OF_YEAR);
+        if (p.getInt("m_day", 0) != dayKey) p.edit().putInt("m_day", dayKey).putInt("m_off", 0).apply();
         int off = p.getInt("m_off", 0);
         JSONArray hol = null;
         try { hol = new JSONArray(p.getString("m_hol", "[]")); } catch (Exception ignored) {}
@@ -188,6 +194,19 @@ public class MonthWidget extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         v.setOnClickPendingIntent(R.id.m_head, open);
         v.setOnClickPendingIntent(R.id.m_grid, open);
+
+        PrayerInfo pi = PrayerInfo.now(ctx);
+        long nowMs = System.currentTimeMillis();
+        v.setTextViewText(R.id.m_pn, pi.nextName);
+        v.setTextViewText(R.id.m_pt, PrayerInfo.fmt(pi.nextMs));
+        v.setChronometerCountDown(R.id.m_left, true);
+        v.setChronometer(R.id.m_left, SystemClock.elapsedRealtime() + Math.max(0, pi.nextMs - nowMs), null, true);
+        v.setProgressBar(R.id.m_bar, 1000, (int) Math.max(0, Math.min(1000,
+                (nowMs - pi.prevMs) * 1000 / Math.max(1, pi.nextMs - pi.prevMs))), false);
+        PendingIntent popup = PendingIntent.getActivity(ctx, 14,
+                new Intent(ctx, PrayerPopup.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        v.setOnClickPendingIntent(R.id.m_pr, popup);
 
         v.removeAllViews(R.id.m_grid);
         int lead = first.get(Calendar.DAY_OF_WEEK) - 1; // Sunday first
