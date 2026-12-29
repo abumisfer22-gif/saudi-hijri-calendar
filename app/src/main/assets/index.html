@@ -776,7 +776,9 @@ function det(){
   const t=S.sel,g=gP(t),ev=dayEv(t);
   $('det').innerHTML=`<div><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${WD[g.w]} ${hStr(t)}<span class="gg"> · ${gStr(t).replace(/ \(\d+\)/,'')}</span></span></div><div class="row"><div class="tg">${(ev.length||fastOf(t).list.length)?ev.map(e=>`<span class="${kind(e)}">${e.name}${e.e>e.s?' · '+dur(e):''}</span>`).join('')+fastOf(t).list.map(x=>`<span class="f">${x}</span>`).join(''):'<span class="n">لا توجد إجازة أو مناسبة في هذا اليوم</span>'}</div><div class="da"><button data-a="rem" aria-label="إضافة تذكير" title="إضافة تذكير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button data-a="shr" aria-label="مشاركة" title="مشاركة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div></div><span class="rr">${t===TODAY?'':rem(t)}</span>`;
 }
-function rerender(){evc.clear();hero();grid();hol();out(S.sel);det();edList()}
+function evWidget(){try{const A=window.AndroidApp;if(!A||!A.saveHolidays)return;const Y=gP(TODAY).y;
+  A.saveHolidays(JSON.stringify([...evYear(Y-1),...evYear(Y),...evYear(Y+1)].map(e=>[e.s,e.e,e.off?0:e.sch?1:2])))}catch{}}
+function rerender(){evc.clear();hero();grid();hol();out(S.sel);det();edList();evWidget()}
 function select(t,move){
   S.sel=t;fillConv(t);out(t);det();
   if(move){const g=gP(t),h=toH(t);S.gy=g.y;S.gm=g.m;S.hy=h.y;S.hm=h.m}
@@ -974,6 +976,7 @@ $('locB').onclick=locate;
 $('cmp').onclick=()=>{if(heading==null){cmpOn=false;removeEventListener('deviceorientationabsolute',onOri,true);removeEventListener('deviceorientation',onOri,true);startCmp()}};
 setInterval(()=>{if(S.tab==='pr')renderPr()},30e3);
 if(LOC){renderPr();toWidget()}
+evWidget();
 if(!LOC||LOC.auto)locate();
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const setTheme=m=>{document.documentElement.dataset.theme=m;$('th').setAttribute('aria-label',m==='dark'?'الوضع النهاري':'الوضع الليلي');const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=m==='dark'?'#06150e':'#0c4a30'};

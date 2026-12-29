@@ -98,6 +98,10 @@ public class MainActivity extends Activity {
                 }
             }
             @JavascriptInterface
+            public void saveHolidays(String json) {
+                if (json != null && json.length() < 200_000) MonthWidget.saveHolidays(getApplicationContext(), json);
+            }
+            @JavascriptInterface
             public boolean isStore() {
                 return BuildConfig.STORE;
             }
@@ -174,6 +178,7 @@ public class MainActivity extends Activity {
         Adhan.channels(this);
         Adhan.schedule(this);
         DateWidget.refreshAll(this);
+        MonthWidget.refreshAll(this);
         // Android 15+ draws apps edge to edge: keep the page clear of the status and navigation bars.
         if (Build.VERSION.SDK_INT >= 30) {
             web.setOnApplyWindowInsetsListener((v, in) -> {
