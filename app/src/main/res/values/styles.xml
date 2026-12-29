@@ -24,6 +24,9 @@
         <item name="android:autoSizeMaxTextSize">12sp</item>
         <item name="android:includeFontPadding">false</item>
     </style>
+    <style name="MWk" parent="MWd">
+        <item name="android:autoSizeMaxTextSize">9sp</item>
+    </style>
     <color name="bg">#0C4A30</color>
     <color name="icon_bg">#0A7A46</color>
 </resources>
