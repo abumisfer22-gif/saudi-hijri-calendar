@@ -54,7 +54,13 @@ public class WeekWidget extends AppWidgetProvider {
 
     private static void push(Context ctx, AppWidgetManager mgr, int[] ids) {
         if (ids.length == 0) return;
-        RemoteViews v = views(ctx);
+        RemoteViews v;
+        try {
+            v = views(ctx);
+        } catch (RuntimeException e) { // never leave the widget unable to load
+            android.util.Log.e("SaudiCalendar", "widget", e);
+            v = new RemoteViews(ctx.getPackageName(), R.layout.widget_week);
+        }
         for (int id : ids) mgr.updateAppWidget(id, v);
     }
 

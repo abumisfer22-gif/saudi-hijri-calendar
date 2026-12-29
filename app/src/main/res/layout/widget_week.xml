@@ -52,7 +52,7 @@
         <TextView android:id="@+id/m_pt" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginStart="5dp" android:textColor="#B8D6C4" android:textSize="11dp" android:maxLines="1"
             android:includeFontPadding="false" />
-        <View android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <TextView android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
         <Chronometer android:id="@+id/m_left" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:format="بعد %s" android:textColor="#F3D27C" android:textSize="13dp" android:textStyle="bold"
             android:maxLines="1" android:includeFontPadding="false" />
