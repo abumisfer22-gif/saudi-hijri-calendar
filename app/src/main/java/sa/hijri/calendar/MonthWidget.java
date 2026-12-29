@@ -214,7 +214,7 @@ public class MonthWidget extends AppWidgetProvider {
             for (int c = 0; c < 7; c++) {
                 int idx = r * 7 + c;
                 RemoteViews cell = (idx >= lead && idx < lead + days)
-                        ? cell(ctx, R.layout.month_cell, d, hMode, hol, today)
+                        ? cell(ctx, R.layout.month_cell, d, hMode, hol, today, true)
                         : new RemoteViews(ctx.getPackageName(), R.layout.month_cell);
                 row.addView(R.id.r_row, cell);
                 d.add(Calendar.DAY_OF_MONTH, 1);
@@ -225,7 +225,7 @@ public class MonthWidget extends AppWidgetProvider {
     }
 
     /** One day cell: main number, the other calendar's number, today / holiday colours, fasting dot. */
-    static RemoteViews cell(Context ctx, int layout, Calendar d, boolean hMode, JSONArray hol, Calendar today) {
+    static RemoteViews cell(Context ctx, int layout, Calendar d, boolean hMode, JSONArray hol, Calendar today, boolean weekendTint) {
         RemoteViews cell = new RemoteViews(ctx.getPackageName(), layout);
         IslamicCalendar h = hijri(d.getTimeInMillis());
         int hd = h.get(IslamicCalendar.DAY_OF_MONTH), hm = h.get(IslamicCalendar.MONTH);
@@ -246,7 +246,7 @@ public class MonthWidget extends AppWidgetProvider {
             cell.setInt(R.id.c_bg, "setBackgroundResource", R.drawable.m_sch);
         } else if (k == 2) {
             cell.setInt(R.id.c_bg, "setBackgroundResource", R.drawable.m_oth);
-        } else if (dow == Calendar.FRIDAY || dow == Calendar.SATURDAY) {
+        } else if (weekendTint && (dow == Calendar.FRIDAY || dow == Calendar.SATURDAY)) {
             cell.setTextColor(R.id.c_a, 0xFF7EE0A8);
         }
         if (fasting(hm, hd)) cell.setViewVisibility(R.id.c_dot, View.VISIBLE);

@@ -4,37 +4,41 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="10dp"
-    android:background="@drawable/w_bg">
+    android:paddingLeft="14dp" android:paddingRight="14dp" android:paddingTop="12dp" android:paddingBottom="12dp"
+    android:background="@drawable/k_bg">
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="horizontal" android:layoutDirection="rtl" android:gravity="center_vertical">
         <LinearLayout android:id="@+id/m_head" android:layout_width="0dp" android:layout_height="wrap_content"
             android:layout_weight="1" android:orientation="vertical">
-            <TextView android:id="@+id/m_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textColor="#FFFFFF" android:textSize="16dp" android:textStyle="bold" android:maxLines="1"
-                android:includeFontPadding="false" />
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:layoutDirection="rtl" android:gravity="center_vertical">
+                <ImageView android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_moon" />
+                <TextView android:id="@+id/m_title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp" android:textColor="#FFFFFF" android:textSize="16dp" android:textStyle="bold"
+                    android:maxLines="1" android:includeFontPadding="false" />
+            </LinearLayout>
             <TextView android:id="@+id/m_sub" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textColor="#F3D27C" android:textSize="11dp" android:maxLines="1" android:layout_marginTop="3dp"
+                android:textColor="#E2C27A" android:textSize="12dp" android:maxLines="1" android:layout_marginTop="4dp"
                 android:includeFontPadding="false" />
         </LinearLayout>
-        <TextView android:id="@+id/m_prev" android:layout_width="28dp" android:layout_height="28dp"
-            android:layout_marginStart="6dp" android:gravity="center" android:background="@drawable/m_btn"
-            android:text="›" android:textColor="#FFFFFF" android:textSize="17dp" android:includeFontPadding="false" />
-        <TextView android:id="@+id/m_next" android:layout_width="28dp" android:layout_height="28dp"
-            android:layout_marginStart="4dp" android:gravity="center" android:background="@drawable/m_btn"
-            android:text="‹" android:textColor="#FFFFFF" android:textSize="17dp" android:includeFontPadding="false" />
+        <ImageView android:id="@+id/m_prev" android:layout_width="32dp" android:layout_height="32dp"
+            android:layout_marginStart="6dp" android:padding="6dp" android:background="@drawable/k_btn"
+            android:src="@drawable/ic_chev_r" android:contentDescription="السابق" />
+        <ImageView android:id="@+id/m_next" android:layout_width="32dp" android:layout_height="32dp"
+            android:layout_marginStart="6dp" android:padding="6dp" android:background="@drawable/k_btn"
+            android:src="@drawable/ic_chev_l" android:contentDescription="التالي" />
     </LinearLayout>
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:layoutDirection="rtl" android:layout_marginTop="6dp" android:layout_marginBottom="1dp">
+        android:orientation="horizontal" android:layoutDirection="rtl" android:layout_marginTop="8dp" android:layout_marginBottom="2dp">
         <TextView style="@style/MWd" android:text="الأحد" />
         <TextView style="@style/MWd" android:text="الاثنين" />
         <TextView style="@style/MWd" android:text="الثلاثاء" />
         <TextView style="@style/MWd" android:text="الأربعاء" />
         <TextView style="@style/MWd" android:text="الخميس" />
-        <TextView style="@style/MWd" android:text="الجمعة" android:textColor="#7EE0A8" />
-        <TextView style="@style/MWd" android:text="السبت" android:textColor="#7EE0A8" />
+        <TextView style="@style/MWd" android:text="الجمعة" />
+        <TextView style="@style/MWd" android:text="السبت" />
     </LinearLayout>
 
     <LinearLayout android:id="@+id/k_row" android:layout_width="match_parent" android:layout_height="0dp"
@@ -42,24 +46,26 @@
 
     <LinearLayout android:id="@+id/m_pr" android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="horizontal" android:layoutDirection="rtl" android:gravity="center_vertical"
-        android:layout_marginTop="6dp" android:paddingLeft="4dp" android:paddingRight="4dp">
+        android:layout_marginTop="6dp" android:paddingLeft="2dp" android:paddingRight="2dp">
+        <ImageView android:layout_width="16dp" android:layout_height="16dp" android:src="@drawable/ic_mosque_gold" />
         <TextView android:id="@+id/m_pl" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="الصلاة القادمة" android:textColor="#B8D6C4" android:textSize="10dp" android:maxLines="1"
-            android:includeFontPadding="false" />
+            android:layout_marginStart="5dp" android:text="الصلاة القادمة:" android:textColor="#A8C9B5" android:textSize="11dp"
+            android:maxLines="1" android:includeFontPadding="false" />
         <TextView android:id="@+id/m_pn" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginStart="6dp" android:textColor="#FFFFFF" android:textSize="13dp" android:textStyle="bold"
+            android:layout_marginStart="5dp" android:textColor="#FFFFFF" android:textSize="14dp" android:textStyle="bold"
             android:maxLines="1" android:includeFontPadding="false" />
         <TextView android:id="@+id/m_pt" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:layout_marginStart="5dp" android:textColor="#B8D6C4" android:textSize="11dp" android:maxLines="1"
+            android:layout_marginStart="5dp" android:textColor="#A8C9B5" android:textSize="12dp" android:maxLines="1"
             android:includeFontPadding="false" />
         <TextView android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+        <ImageView android:layout_width="15dp" android:layout_height="15dp" android:src="@drawable/ic_clock_gold" />
         <Chronometer android:id="@+id/m_left" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:format="بعد %s" android:textColor="#F3D27C" android:textSize="13dp" android:textStyle="bold"
-            android:maxLines="1" android:includeFontPadding="false" />
+            android:layout_marginStart="5dp" android:format="%s" android:textColor="#FFFFFF" android:textSize="14dp"
+            android:textStyle="bold" android:maxLines="1" android:includeFontPadding="false" />
     </LinearLayout>
     <ProgressBar android:id="@+id/m_bar"
         style="@android:style/Widget.ProgressBar.Horizontal"
-        android:layout_width="match_parent" android:layout_height="5dp"
-        android:layout_marginTop="5dp" android:layoutDirection="rtl"
+        android:layout_width="match_parent" android:layout_height="6dp"
+        android:layout_marginTop="6dp"
         android:max="1000" android:progressDrawable="@drawable/w_progress" />
 </LinearLayout>

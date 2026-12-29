@@ -12,7 +12,7 @@
     <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="1dp">
         <TextView android:id="@+id/c_b" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:textColor="#B8D6C4" android:textSize="9dp" android:includeFontPadding="false" />
+            android:textColor="#D9B56A" android:textSize="9dp" android:includeFontPadding="false" />
         <TextView android:id="@+id/c_dot" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:text="●" android:textColor="#B9A6F5" android:textSize="6dp" android:layout_marginStart="2dp"
             android:visibility="gone" android:includeFontPadding="false" />

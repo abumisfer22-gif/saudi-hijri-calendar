@@ -18,10 +18,10 @@
         <item name="android:layout_weight">1</item>
         <item name="android:gravity">center</item>
         <item name="android:maxLines">1</item>
-        <item name="android:textColor">#B8D6C4</item>
+        <item name="android:textColor">#A8C9B5</item>
         <item name="android:autoSizeTextType">uniform</item>
         <item name="android:autoSizeMinTextSize">6sp</item>
-        <item name="android:autoSizeMaxTextSize">10sp</item>
+        <item name="android:autoSizeMaxTextSize">12sp</item>
         <item name="android:includeFontPadding">false</item>
     </style>
     <color name="bg">#0C4A30</color>

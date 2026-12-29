@@ -136,7 +136,7 @@ public class WeekWidget extends AppWidgetProvider {
         v.removeAllViews(R.id.k_row);
         Calendar d = (Calendar) start.clone();
         for (int i = 0; i < 7; i++) {
-            v.addView(R.id.k_row, MonthWidget.cell(ctx, R.layout.week_cell, d, false, hol, today));
+            v.addView(R.id.k_row, MonthWidget.cell(ctx, R.layout.week_cell, d, false, hol, today, false));
             d.add(Calendar.DAY_OF_MONTH, 1);
         }
         return v;
