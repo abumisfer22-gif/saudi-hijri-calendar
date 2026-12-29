@@ -87,7 +87,15 @@ public class MainActivity extends Activity {
             public String getAdhan() {
                 Context c = getApplicationContext();
                 return "{\"on\":" + Adhan.on(c) + ",\"mask\":" + Adhan.mask(c) + ",\"pre\":" + Adhan.pre(c)
-                        + ",\"perm\":" + Adhan.canNotify(c) + ",\"exact\":" + canExact() + "}";
+                        + ",\"perm\":" + Adhan.canNotify(c) + ",\"exact\":" + canExact() + ",\"suh\":" + Adhan.suhoor(c) + "}";
+            }
+            @JavascriptInterface
+            public void setSuhoor(int min) {
+                Adhan.saveSuhoor(getApplicationContext(), min);
+                if (min > 0 && Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF));
+                }
             }
             @JavascriptInterface
             public void setAdhan(boolean on, int mask, int pre) {

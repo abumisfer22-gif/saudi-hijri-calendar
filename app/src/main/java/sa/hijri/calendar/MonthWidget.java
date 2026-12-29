@@ -255,12 +255,25 @@ public class MonthWidget extends AppWidgetProvider {
     static void prayerLine(Context ctx, RemoteViews v) {
         PrayerInfo pi = PrayerInfo.now(ctx);
         long nowMs = System.currentTimeMillis();
-        v.setTextViewText(R.id.m_pn, pi.nextName);
-        v.setTextViewText(R.id.m_pt, PrayerInfo.fmt(pi.nextMs));
+        String label = "الصلاة القادمة:", name = pi.nextName;
+        long from = pi.prevMs, to = pi.nextMs;
+        // Ramadan: while fasting count down to iftar; at night count down to imsak (Fajr of a Ramadan day).
+        Calendar today = Calendar.getInstance();
+        today.set(Calendar.HOUR_OF_DAY, 12);
+        if (PrayerInfo.ramadan(today) && nowMs >= pi.times[0] && nowMs < pi.times[4]) {
+            label = "باقي على الإفطار:"; name = "المغرب"; from = pi.times[0]; to = pi.times[4];
+        } else if (pi.nextIdx <= 0) {
+            Calendar fd = (Calendar) today.clone();
+            if (pi.nextIdx < 0) fd.add(Calendar.DAY_OF_MONTH, 1);
+            if (PrayerInfo.ramadan(fd)) { label = "باقي على الإمساك:"; name = "الفجر"; }
+        }
+        v.setTextViewText(R.id.m_pl, label);
+        v.setTextViewText(R.id.m_pn, name);
+        v.setTextViewText(R.id.m_pt, PrayerInfo.fmt(to));
         v.setChronometerCountDown(R.id.m_left, true);
-        v.setChronometer(R.id.m_left, SystemClock.elapsedRealtime() + Math.max(0, pi.nextMs - nowMs), null, true);
+        v.setChronometer(R.id.m_left, SystemClock.elapsedRealtime() + Math.max(0, to - nowMs), null, true);
         v.setProgressBar(R.id.m_bar, 1000, (int) Math.max(0, Math.min(1000,
-                (nowMs - pi.prevMs) * 1000 / Math.max(1, pi.nextMs - pi.prevMs))), false);
+                (nowMs - from) * 1000 / Math.max(1, to - from))), false);
         PendingIntent popup = TapActivity.pi(ctx, TapActivity.POPUP, 14);
         v.setOnClickPendingIntent(R.id.m_pr, popup);
 

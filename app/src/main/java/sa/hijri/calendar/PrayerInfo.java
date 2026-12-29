@@ -44,6 +44,14 @@ final class PrayerInfo {
         return PrayerTimes.compute(utc.getTimeInMillis(), y, m, d, lat, lng, ramadan);
     }
 
+    /** True when the given day is in Ramadan (Umm al-Qura). */
+    static boolean ramadan(Calendar day) {
+        IslamicCalendar ic = new IslamicCalendar();
+        ic.setCalculationType(IslamicCalendar.CalculationType.ISLAMIC_UMALQURA);
+        ic.setTimeInMillis(day.getTimeInMillis());
+        return ic.get(IslamicCalendar.MONTH) == IslamicCalendar.RAMADAN;
+    }
+
     static PrayerInfo now(Context ctx) {
         SharedPreferences p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         double lat = Double.longBitsToDouble(p.getLong("lat", Double.doubleToLongBits(24.7136)));
