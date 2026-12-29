@@ -2,7 +2,10 @@ package sa.hijri.calendar;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
+import android.os.Build;
+import android.provider.Settings;
 import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
@@ -21,6 +24,7 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final int REQ_LOCATION = 1;
+    private static final int REQ_NOTIF = 2;
 
     private WebView web;
     private String geoOrigin;
@@ -78,6 +82,41 @@ public class MainActivity extends Activity {
         // Lets the page hand its chosen location to the home-screen widget.
         web.addJavascriptInterface(new Object() {
             @JavascriptInterface
+            public String getAdhan() {
+                Context c = getApplicationContext();
+                return "{\"on\":" + Adhan.on(c) + ",\"mask\":" + Adhan.mask(c) + ",\"pre\":" + Adhan.pre(c)
+                        + ",\"perm\":" + Adhan.canNotify(c) + "}";
+            }
+            @JavascriptInterface
+            public void setAdhan(boolean on, int mask, int pre) {
+                Adhan.save(getApplicationContext(), on, mask, pre);
+                if (on && Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF));
+                }
+            }
+            @JavascriptInterface
+            public void openNotifSettings() {
+                runOnUiThread(() -> {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName()));
+                    } catch (Exception ignored) {}
+                });
+            }
+            @JavascriptInterface
+            public int appVersion() {
+                try { return (int) getPackageManager().getPackageInfo(getPackageName(), 0).getLongVersionCode(); }
+                catch (Exception e) { return 0; }
+            }
+            @JavascriptInterface
+            public void openUrl(String url) {
+                if (url == null || !url.startsWith("https://github.com/abumisfer22-gif/saudi-hijri-calendar/")) return;
+                runOnUiThread(() -> {
+                    try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) {}
+                });
+            }
+            @JavascriptInterface
             public void share(String text) {
                 runOnUiThread(() -> {
                     Intent i = new Intent(Intent.ACTION_SEND);
@@ -112,9 +151,12 @@ public class MainActivity extends Activity {
                 e.putString("name", name == null ? "" : name);
                 e.apply();
                 PrayerWidget.refreshAll(getApplicationContext());
+                Adhan.schedule(getApplicationContext());
             }
         }, "AndroidApp");
 
+        Adhan.channels(this);
+        Adhan.schedule(this);
         setContentView(web);
         if (state != null) web.restoreState(state);
         else web.loadUrl("https://" + HOST + "/assets/index.html");
@@ -128,11 +170,18 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         super.onRequestPermissionsResult(code, perms, results);
+        if (code == REQ_NOTIF) web.evaluateJavascript("window.adhanUI&&adhanUI()", null);
         if (code == REQ_LOCATION && geoCallback != null) {
             geoCallback.invoke(geoOrigin, hasLocation(), false);
             geoCallback = null;
             geoOrigin = null;
         }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (web != null) web.evaluateJavascript("window.adhanUI&&adhanUI()", null);
     }
 
     @Override

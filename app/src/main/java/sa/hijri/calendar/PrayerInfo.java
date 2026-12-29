@@ -32,7 +32,7 @@ final class PrayerInfo {
 
     static String fmt(long ms) { return timeFormat().format(new Date(ms)); }
 
-    private static long[] timesFor(Calendar day, double lat, double lng) {
+    static long[] timesFor(Calendar day, double lat, double lng) {
         int y = day.get(Calendar.YEAR), m = day.get(Calendar.MONTH) + 1, d = day.get(Calendar.DAY_OF_MONTH);
         Calendar utc = Calendar.getInstance(TimeZone.getTimeZone("UTC"));
         utc.clear();

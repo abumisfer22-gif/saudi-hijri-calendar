@@ -414,6 +414,28 @@ details,#miss{font-size:13.5px}#cr{font-size:12.5px}
 #det .da button{width:38px;min-height:38px!important;height:38px;padding:0!important;border-radius:50%;justify-content:center}
 #det .da button svg{width:18px!important;height:18px!important}
 @media(max-width:600px){#det .k{font-size:clamp(11.5px,3.55vw,14px)!important}#det .k svg{display:none}#det .tg span.n{font-size:clamp(11px,3.3vw,13px)!important}}
+#upd{display:flex;align-items:center;gap:8px;margin:10px 14px 0;padding:8px 10px 8px 8px;border-radius:14px;background:linear-gradient(160deg,light-dark(#fff6df,#3a2f14),light-dark(#fbecc4,#2d2410));border:1px solid light-dark(#e6cf8f,#5a4920);font-size:13px}
+#upd[hidden]{display:none}
+#upd svg{color:var(--gold);width:20px;height:20px}#upd span{flex:1}
+#upd button{min-height:32px;font-size:13px;padding:0 12px;border-radius:999px}
+#updGo{background:linear-gradient(180deg,#14995a,#0a7a46)!important;color:#fff;border-color:#06663a!important}
+#updNo{width:32px;padding:0!important;color:var(--mute)}
+#adh{margin-top:12px;border:1px solid var(--line);border-radius:16px;padding:10px 12px;background:linear-gradient(180deg,light-dark(#fff,#163024),light-dark(#f7faf8,#112519));box-shadow:inset 0 1px 0 var(--hi),0 3px 8px var(--drop);display:grid;gap:10px}
+#adh[hidden],#adhB[hidden]{display:none}
+#adh .ah{display:flex;align-items:center;gap:10px}#adh .ah>svg{color:var(--gold)}
+#adh .ah div{flex:1;display:grid}#adh .ah b{font-size:15px}#adh .ah small{font-size:12px;color:var(--mute)}#adh .ah small.bad{color:#c0392b}#adh .ah small a{color:var(--g)}
+.tgl{position:relative;width:48px;height:28px;flex:none}.tgl input{position:absolute;inset:0;opacity:0;margin:0;min-height:0;cursor:pointer;z-index:1}
+.tgl span{position:absolute;inset:0;border-radius:999px;background:light-dark(#cfd8d2,#2b4436);transition:background .2s;box-shadow:inset 0 1px 3px #0003}
+.tgl span::after{content:"";position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0004;transition:transform .2s}
+.tgl input:checked+span{background:var(--g)}.tgl input:checked+span::after{transform:translateX(-20px)}
+.tgl input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+#adhB{display:grid;gap:10px}
+.ap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.ap button{min-height:34px;padding:0 2px;border-radius:999px;font-size:clamp(11px,3.3vw,13px);color:var(--mute);white-space:nowrap}
+.ap button[aria-pressed=true]{background:linear-gradient(180deg,#14995a,#0a7a46);color:#fff;border-color:#06663a}
+.apre{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.apre select{width:auto;min-height:36px;font-size:13px}
+#cr .ver{font-size:10px;opacity:.7}
 @media(max-width:360px){.cic{display:none}#next,#nextS{grid-template-columns:1fr}}
 </style>
 </head>
@@ -424,6 +446,7 @@ details,#miss{font-size:13.5px}#cr{font-size:12.5px}
   <span class="tdy">اليوم</span>
   <div class="ht"><h1 id="tH">—</h1><div id="tG"></div></div>
 </header>
+<div id="upd" role="status" hidden></div>
 <div id="hx"><div id="next"></div><div id="nextS"></div></div>
 <nav role="tablist">
   <button role="tab" id="t-cal" aria-selected="true" data-p="cal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>التقويم</span></button>
@@ -459,6 +482,13 @@ details,#miss{font-size:13.5px}#cr{font-size:12.5px}
   </div>
   <div id="nxP"></div>
   <ul id="prL"></ul>
+  <div id="adh" hidden>
+    <div class="ah"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg><div><b>تنبيه الأذان</b><small id="adhS"></small></div><label class="tgl"><input type="checkbox" id="adhOn" aria-label="تشغيل تنبيه الأذان"><span></span></label></div>
+    <div id="adhB">
+      <div id="adhP" class="ap" role="group" aria-label="الصلوات"></div>
+      <label class="apre">تذكير قبل الصلاة<select id="adhPre"><option value="0">بدون</option><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30">30 دقيقة</option></select></label>
+    </div>
+  </div>
   <p class="fine">حسب تقويم أم القرى (الفجر 18.5°، والعشاء بعد المغرب بـ90 دقيقة و120 في رمضان). قد تختلف عن التقويم الرسمي بدقيقة أو دقيقتين.</p>
   <h2 class="h2b"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>اتجاه القبلة</h2>
   <div id="qb">
@@ -882,6 +912,27 @@ const setTheme=m=>{document.documentElement.dataset.theme=m;$('th').setAttribute
 try{const m=localStorage.getItem('theme');if(m==='dark'||m==='light')setTheme(m)}catch{}
 $('th').onclick=()=>{const m=isDark()?'light':'dark';setTheme(m);try{localStorage.setItem('theme',m)}catch{}};
 const start=d=>{const nx=hero();if(d&&d.sel)S={...S,...d};else if(nx)S.yr=gP(nx.s).y;fillConv(S.sel);out(S.sel);grid();hol();det();tab(S.tab);initDb()};
+const AA=window.AndroidApp;
+function adhanUI(){if(!AA||!AA.getAdhan)return;let st;try{st=JSON.parse(AA.getAdhan())}catch{return}
+  $('adh').hidden=false;$('adhOn').checked=st.on;$('adhPre').value=String(st.pre);$('adhB').hidden=!st.on;
+  $('adhP').innerHTML=[[0,'الفجر'],[2,'الظهر'],[3,'العصر'],[4,'المغرب'],[5,'العشاء']].map(([k,n])=>`<button data-k="${k}" aria-pressed="${!!(st.mask&(1<<k))}">${n}</button>`).join('');
+  $('adhS').innerHTML=!st.on?'إشعار عند دخول وقت كل صلاة':st.perm?'مفعّل':'الإشعارات مقفلة · <a href="#" id="adhFix">افتح الإعدادات</a>';
+  $('adhS').classList.toggle('bad',st.on&&!st.perm)}
+window.adhanUI=adhanUI;
+function adhSave(){const mask=[...$('adhP').querySelectorAll('[aria-pressed=true]')].reduce((m,b)=>m|(1<<+b.dataset.k),0);AA.setAdhan($('adhOn').checked,mask,+$('adhPre').value);setTimeout(adhanUI,300)}
+$('adhOn').onchange=adhSave;$('adhPre').onchange=adhSave;
+$('adhP').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');adhSave()};
+$('adhS').onclick=e=>{if(e.target.id==='adhFix'){e.preventDefault();AA.openNotifSettings()}};
+adhanUI();
+async function checkUpd(){if(!AA||!AA.appVersion)return;const v=AA.appVersion();if(!v)return;
+  const vEl=document.createElement('div');vEl.className='ver';vEl.textContent='الإصدار 1.0.'+v;$('cr').append(vEl);
+  try{const r=await fetch('https://api.github.com/repos/abumisfer22-gif/saudi-hijri-calendar/releases/latest',{cache:'no-store'});if(!r.ok)return;
+    const j=await r.json(),tag=j.tag_name||'',n=+((tag.match(/(\d+)$/)||[])[1]||0);
+    if(!(n>v)||localStorage.getItem('updSkip')===tag)return;
+    const a=(j.assets||[]).find(x=>/\.apk$/i.test(x.name)),url=a?a.browser_download_url:j.html_url;
+    const el=$('upd');el.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>يتوفر إصدار جديد <b>${tag.replace(/^v/,'')}</b></span><button id="updGo">تنزيل</button><button id="updNo" aria-label="إخفاء">✕</button>`;el.hidden=false;
+    $('updGo').onclick=()=>AA.openUrl(url);$('updNo').onclick=()=>{localStorage.setItem('updSkip',tag);el.hidden=true}}catch{}}
+checkUpd();
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
