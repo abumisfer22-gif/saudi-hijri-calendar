@@ -72,7 +72,7 @@ final class Adhan {
         x.putExtra("fri", bestFri);
         PendingIntent op = pi(c, x);
         if (Build.VERSION.SDK_INT >= 31 && !am.canScheduleExactAlarms()) {
-            am.setWindow(AlarmManager.RTC_WAKEUP, best, 60_000, op);
+            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, best, op);
         } else {
             am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, best, op);
         }

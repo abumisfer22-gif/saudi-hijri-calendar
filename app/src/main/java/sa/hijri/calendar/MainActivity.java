@@ -10,6 +10,8 @@ import android.content.pm.PackageManager;
 import android.net.Uri;
 import android.os.Bundle;
 import android.content.SharedPreferences;
+import android.app.AlarmManager;
+import android.view.WindowInsets;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -85,7 +87,7 @@ public class MainActivity extends Activity {
             public String getAdhan() {
                 Context c = getApplicationContext();
                 return "{\"on\":" + Adhan.on(c) + ",\"mask\":" + Adhan.mask(c) + ",\"pre\":" + Adhan.pre(c)
-                        + ",\"perm\":" + Adhan.canNotify(c) + "}";
+                        + ",\"perm\":" + Adhan.canNotify(c) + ",\"exact\":" + canExact() + "}";
             }
             @JavascriptInterface
             public void setAdhan(boolean on, int mask, int pre) {
@@ -94,6 +96,20 @@ public class MainActivity extends Activity {
                         && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
                     runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF));
                 }
+            }
+            @JavascriptInterface
+            public boolean isStore() {
+                return BuildConfig.STORE;
+            }
+            @JavascriptInterface
+            public void openExactSettings() {
+                if (Build.VERSION.SDK_INT < 31) return;
+                runOnUiThread(() -> {
+                    try {
+                        startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                                Uri.parse("package:" + getPackageName())));
+                    } catch (Exception ignored) {}
+                });
             }
             @JavascriptInterface
             public void openNotifSettings() {
@@ -158,6 +174,14 @@ public class MainActivity extends Activity {
         Adhan.channels(this);
         Adhan.schedule(this);
         DateWidget.refreshAll(this);
+        // Android 15+ draws apps edge to edge: keep the page clear of the status and navigation bars.
+        if (Build.VERSION.SDK_INT >= 30) {
+            web.setOnApplyWindowInsetsListener((v, in) -> {
+                android.graphics.Insets b = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                v.setPadding(b.left, b.top, b.right, b.bottom);
+                return WindowInsets.CONSUMED;
+            });
+        }
         setContentView(web);
         if (state != null) web.restoreState(state);
         else web.loadUrl("https://" + HOST + "/assets/index.html");
@@ -182,6 +206,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        Adhan.schedule(this); // picks up an exact-alarm permission granted in settings
         if (web != null) web.evaluateJavascript("window.adhanUI&&adhanUI()", null);
     }
 
@@ -194,5 +219,10 @@ public class MainActivity extends Activity {
     @Override
     public void onBackPressed() {
         if (web.canGoBack()) web.goBack(); else super.onBackPressed();
+    }
+
+    private boolean canExact() {
+        if (Build.VERSION.SDK_INT < 31) return true;
+        return ((AlarmManager) getSystemService(Context.ALARM_SERVICE)).canScheduleExactAlarms();
     }
 }

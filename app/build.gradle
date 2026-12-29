@@ -4,14 +4,20 @@ plugins {
 
 android {
     namespace 'sa.hijri.calendar'
-    compileSdk 34
+    compileSdk 36
 
     defaultConfig {
         applicationId 'sa.hijri.calendar'
         minSdk 26
-        targetSdk 34
+        targetSdk 36
         versionCode Integer.parseInt(System.getenv('VERSION_CODE') ?: '1')
         versionName "1.0." + (System.getenv('VERSION_CODE') ?: '1')
+        // Play Store build (-Pstore): updates come from Google Play, so the in-app GitHub update check is off.
+        buildConfigField 'boolean', 'STORE', project.hasProperty('store') ? 'true' : 'false'
+    }
+
+    buildFeatures {
+        buildConfig true
     }
 
     signingConfigs {

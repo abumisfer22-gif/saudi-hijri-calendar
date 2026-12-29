@@ -21,7 +21,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.14.3'
 
       - name: Build
         env:
@@ -39,20 +39,27 @@ jobs:
             echo "::warning::Signing secrets are missing, using a temporary debug key"
           fi
           gradle assembleRelease --no-daemon
+          # Google Play bundle: same key, in-app GitHub update check turned off
+          gradle bundleRelease -Pstore --no-daemon
 
       - name: Rename APK
-        run: cp app/build/outputs/apk/release/app-release.apk SaudiCalendar-1.0.${{ github.run_number }}.apk
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk SaudiCalendar-1.0.${{ github.run_number }}.apk
+          cp app/build/outputs/bundle/release/app-release.aab SaudiCalendar-GooglePlay-1.0.${{ github.run_number }}.aab
 
       - uses: actions/upload-artifact@v4
         with:
           name: SaudiCalendar-apk
-          path: SaudiCalendar-*.apk
+          path: SaudiCalendar-*
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: التقويم الهجري 1.0.${{ github.run_number }}
-          files: SaudiCalendar-*.apk
+          files: |
+            SaudiCalendar-*.apk
+            SaudiCalendar-GooglePlay-*.aab
           body: |
             حمّل ملف APK أدناه وثبّته على جوال أندرويد.
+            ملف AAB مخصص للرفع على Google Play Console فقط.
