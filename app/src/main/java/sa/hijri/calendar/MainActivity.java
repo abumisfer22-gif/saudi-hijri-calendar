@@ -182,15 +182,20 @@ public class MainActivity extends Activity {
         DateWidget.refreshAll(this);
         MonthWidget.refreshAll(this);
         WeekWidget.refreshAll(this);
-        // Android 15+ draws apps edge to edge: keep the page clear of the status and navigation bars.
+        // Android 15+ draws apps edge to edge. A WebView ignores its own padding, so the page sits
+        // in a frame whose padding keeps it clear of the status bar, the navigation bar and cutouts.
+        android.widget.FrameLayout frame = new android.widget.FrameLayout(this);
+        frame.setBackgroundColor(0xFF0C4A30);
+        frame.addView(web, new android.widget.FrameLayout.LayoutParams(
+                android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT));
         if (Build.VERSION.SDK_INT >= 30) {
-            web.setOnApplyWindowInsetsListener((v, in) -> {
+            frame.setOnApplyWindowInsetsListener((v, in) -> {
                 android.graphics.Insets b = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
                 v.setPadding(b.left, b.top, b.right, b.bottom);
                 return WindowInsets.CONSUMED;
             });
         }
-        setContentView(web);
+        setContentView(frame);
         if (state != null) web.restoreState(state);
         else web.loadUrl("https://" + HOST + "/assets/index.html");
     }
