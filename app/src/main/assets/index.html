@@ -405,6 +405,15 @@ details,#miss{font-size:13.5px}#cr{font-size:12.5px}
 .da button{font-size:clamp(11.5px,3.3vw,13px)!important;min-height:34px!important;padding:0 12px!important}.da button svg{width:15px!important;height:15px!important}
 .key{font-size:clamp(10px,2.9vw,12px)!important}.key .dot{width:10px;height:10px}
 }
+#det .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important}
+#det .k svg{vertical-align:-4px;margin-inline-end:6px}
+#det .k .gg{display:inline;font-weight:400;color:var(--mute);font-size:.85em}
+#det .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#det .row .tg{min-width:0}
+#det .da{flex:none;flex-wrap:nowrap;gap:6px}
+#det .da button{width:38px;min-height:38px!important;height:38px;padding:0!important;border-radius:50%;justify-content:center}
+#det .da button svg{width:18px!important;height:18px!important}
+@media(max-width:600px){#det .k{font-size:clamp(11.5px,3.55vw,14px)!important}#det .k svg{display:none}#det .tg span.n{font-size:clamp(11px,3.3vw,13px)!important}}
 @media(max-width:360px){.cic{display:none}#next,#nextS{grid-template-columns:1fr}}
 </style>
 </head>
@@ -688,7 +697,7 @@ function out(t,msg){
 }
 function det(){
   const t=S.sel,g=gP(t),ev=dayEv(t);
-  $('det').innerHTML=`<div><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${WD[g.w]} ${hStr(t)}</span><span class="gg">${gStr(t)}</span></div><div class="tg">${ev.length?ev.map(e=>`<span class="${kind(e)}">${e.name}${e.e>e.s?' · '+dur(e):''}</span>`).join(''):'<span class="n">لا توجد إجازة أو مناسبة في هذا اليوم</span>'}</div><span class="rr">${t===TODAY?'':rem(t)}</span><div class="da"><button data-a="rem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>إضافة تذكير</button><button data-a="shr"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg>مشاركة</button></div>`;
+  $('det').innerHTML=`<div><span class="k"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>${WD[g.w]} ${hStr(t)}<span class="gg"> · ${gStr(t).replace(/ \(\d+\)/,'')}</span></span></div><div class="row"><div class="tg">${ev.length?ev.map(e=>`<span class="${kind(e)}">${e.name}${e.e>e.s?' · '+dur(e):''}</span>`).join(''):'<span class="n">لا توجد إجازة أو مناسبة في هذا اليوم</span>'}</div><div class="da"><button data-a="rem" aria-label="إضافة تذكير" title="إضافة تذكير"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></button><button data-a="shr" aria-label="مشاركة" title="مشاركة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div></div><span class="rr">${t===TODAY?'':rem(t)}</span>`;
 }
 function rerender(){evc.clear();hero();grid();hol();out(S.sel);det();edList()}
 function select(t,move){
