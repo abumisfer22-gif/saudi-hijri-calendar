@@ -70,9 +70,10 @@ public class MonthWidget extends AppWidgetProvider {
     static void saveHolidays(Context ctx, String json) {
         prefs(ctx).edit().putString("m_hol", json).apply();
         refreshAll(ctx);
+        WeekWidget.refreshAll(ctx);
     }
 
-    private static SharedPreferences prefs(Context ctx) {
+    static SharedPreferences prefs(Context ctx) {
         return ctx.getSharedPreferences("widget", Context.MODE_PRIVATE);
     }
 
@@ -87,7 +88,7 @@ public class MonthWidget extends AppWidgetProvider {
         return PendingIntent.getBroadcast(ctx, code, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    private static PendingIntent tick(Context ctx) {
+    static PendingIntent tick(Context ctx) {
         Intent i = new Intent(ctx, MonthWidget.class).setAction(AppWidgetManager.ACTION_APPWIDGET_UPDATE);
         i.putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS,
                 AppWidgetManager.getInstance(ctx).getAppWidgetIds(new ComponentName(ctx, MonthWidget.class)));
@@ -95,7 +96,7 @@ public class MonthWidget extends AppWidgetProvider {
     }
 
     /** Wake at the next prayer (countdown rolls over) or just after midnight (new day / month). */
-    private static void scheduleNext(Context ctx) {
+    static void scheduleNext(Context ctx) {
         Calendar c = Calendar.getInstance();
         c.add(Calendar.DAY_OF_MONTH, 1);
         c.set(Calendar.HOUR_OF_DAY, 0);
@@ -107,7 +108,7 @@ public class MonthWidget extends AppWidgetProvider {
                 .setWindow(AlarmManager.RTC, at, 30_000L, tick(ctx));
     }
 
-    private static IslamicCalendar hijri(long t) {
+    static IslamicCalendar hijri(long t) {
         IslamicCalendar ic = new IslamicCalendar();
         ic.setCalculationType(IslamicCalendar.CalculationType.ISLAMIC_UMALQURA);
         ic.setTimeInMillis(t);
@@ -195,6 +196,59 @@ public class MonthWidget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.m_head, open);
         v.setOnClickPendingIntent(R.id.m_grid, open);
 
+        prayerLine(ctx, v);
+
+        v.removeAllViews(R.id.m_grid);
+        int lead = first.get(Calendar.DAY_OF_WEEK) - 1; // Sunday first
+        int rows = (lead + days + 6) / 7;
+        Calendar d = (Calendar) first.clone();
+        d.add(Calendar.DAY_OF_MONTH, -lead);
+        for (int r = 0; r < rows; r++) {
+            RemoteViews row = new RemoteViews(ctx.getPackageName(), R.layout.month_row);
+            for (int c = 0; c < 7; c++) {
+                int idx = r * 7 + c;
+                RemoteViews cell = (idx >= lead && idx < lead + days)
+                        ? cell(ctx, R.layout.month_cell, d, hMode, hol, today)
+                        : new RemoteViews(ctx.getPackageName(), R.layout.month_cell);
+                row.addView(R.id.r_row, cell);
+                d.add(Calendar.DAY_OF_MONTH, 1);
+            }
+            v.addView(R.id.m_grid, row);
+        }
+        return v;
+    }
+
+    /** One day cell: main number, the other calendar's number, today / holiday colours, fasting dot. */
+    static RemoteViews cell(Context ctx, int layout, Calendar d, boolean hMode, JSONArray hol, Calendar today) {
+        RemoteViews cell = new RemoteViews(ctx.getPackageName(), layout);
+        IslamicCalendar h = hijri(d.getTimeInMillis());
+        int hd = h.get(IslamicCalendar.DAY_OF_MONTH), hm = h.get(IslamicCalendar.MONTH);
+        int gd = d.get(Calendar.DAY_OF_MONTH);
+        cell.setTextViewText(R.id.c_a, String.valueOf(hMode ? hd : gd));
+        cell.setTextViewText(R.id.c_b, String.valueOf(hMode ? gd : hd));
+        boolean isToday = d.get(Calendar.YEAR) == today.get(Calendar.YEAR)
+                && d.get(Calendar.DAY_OF_YEAR) == today.get(Calendar.DAY_OF_YEAR);
+        int k = holiday(hol, d);
+        int dow = d.get(Calendar.DAY_OF_WEEK);
+        if (isToday) {
+            cell.setInt(R.id.c_bg, "setBackgroundResource", R.drawable.m_today);
+            cell.setTextColor(R.id.c_b, 0xFFFFFFFF);
+        } else if (k == 0) {
+            cell.setInt(R.id.c_bg, "setBackgroundResource", R.drawable.m_off);
+            cell.setTextColor(R.id.c_b, 0xFFE4F5EA);
+        } else if (k == 1) {
+            cell.setInt(R.id.c_bg, "setBackgroundResource", R.drawable.m_sch);
+        } else if (k == 2) {
+            cell.setInt(R.id.c_bg, "setBackgroundResource", R.drawable.m_oth);
+        } else if (dow == Calendar.FRIDAY || dow == Calendar.SATURDAY) {
+            cell.setTextColor(R.id.c_a, 0xFF7EE0A8);
+        }
+        if (fasting(hm, hd)) cell.setViewVisibility(R.id.c_dot, View.VISIBLE);
+        return cell;
+    }
+
+    /** Next prayer name, time, live countdown and progress bar (ids shared by the month and week layouts). */
+    static void prayerLine(Context ctx, RemoteViews v) {
         PrayerInfo pi = PrayerInfo.now(ctx);
         long nowMs = System.currentTimeMillis();
         v.setTextViewText(R.id.m_pn, pi.nextName);
@@ -208,50 +262,13 @@ public class MonthWidget extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         v.setOnClickPendingIntent(R.id.m_pr, popup);
 
-        v.removeAllViews(R.id.m_grid);
-        int lead = first.get(Calendar.DAY_OF_WEEK) - 1; // Sunday first
-        int rows = (lead + days + 6) / 7;
-        Calendar d = (Calendar) first.clone();
-        d.add(Calendar.DAY_OF_MONTH, -lead);
-        for (int r = 0; r < rows; r++) {
-            RemoteViews row = new RemoteViews(ctx.getPackageName(), R.layout.month_row);
-            for (int c = 0; c < 7; c++) {
-                int idx = r * 7 + c;
-                RemoteViews cell = new RemoteViews(ctx.getPackageName(), R.layout.month_cell);
-                if (idx >= lead && idx < lead + days) {
-                    IslamicCalendar h = hijri(d.getTimeInMillis());
-                    int hd = h.get(IslamicCalendar.DAY_OF_MONTH), hm = h.get(IslamicCalendar.MONTH);
-                    int gd = d.get(Calendar.DAY_OF_MONTH);
-                    cell.setTextViewText(R.id.c_a, String.valueOf(hMode ? hd : gd));
-                    cell.setTextViewText(R.id.c_b, String.valueOf(hMode ? gd : hd));
-                    boolean isToday = d.get(Calendar.YEAR) == today.get(Calendar.YEAR)
-                            && d.get(Calendar.DAY_OF_YEAR) == today.get(Calendar.DAY_OF_YEAR);
-                    int k = holiday(hol, d);
-                    int dow = d.get(Calendar.DAY_OF_WEEK);
-                    if (isToday) {
-                        cell.setInt(R.id.c_bg, "setBackgroundResource", R.drawable.m_today);
-                        cell.setTextColor(R.id.c_b, 0xFFFFFFFF);
-                    } else if (k == 0) {
-                        cell.setInt(R.id.c_bg, "setBackgroundResource", R.drawable.m_off);
-                        cell.setTextColor(R.id.c_b, 0xFFE4F5EA);
-                    } else if (k == 1) {
-                        cell.setInt(R.id.c_bg, "setBackgroundResource", R.drawable.m_sch);
-                    } else if (k == 2) {
-                        cell.setInt(R.id.c_bg, "setBackgroundResource", R.drawable.m_oth);
-                    } else if (dow == Calendar.FRIDAY || dow == Calendar.SATURDAY) {
-                        cell.setTextColor(R.id.c_a, 0xFF7EE0A8);
-                    }
-                    if (fasting(hm, hd)) cell.setViewVisibility(R.id.c_dot, View.VISIBLE);
-                }
-                row.addView(R.id.r_row, cell);
-                d.add(Calendar.DAY_OF_MONTH, 1);
-            }
-            v.addView(R.id.m_grid, row);
-        }
-        return v;
     }
 
-    private static String gName(Calendar c) {
+    static JSONArray holidays(Context ctx) {
+        try { return new JSONArray(prefs(ctx).getString("m_hol", "[]")); } catch (Exception e) { return null; }
+    }
+
+    static String gName(Calendar c) {
         return GM[c.get(Calendar.MONTH)];
     }
 }

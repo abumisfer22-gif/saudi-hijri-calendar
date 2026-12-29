@@ -172,6 +172,7 @@ public class MainActivity extends Activity {
                 e.apply();
                 PrayerWidget.refreshAll(getApplicationContext());
                 MonthWidget.refreshAll(getApplicationContext());
+                WeekWidget.refreshAll(getApplicationContext());
                 Adhan.schedule(getApplicationContext());
             }
         }, "AndroidApp");
@@ -180,6 +181,7 @@ public class MainActivity extends Activity {
         Adhan.schedule(this);
         DateWidget.refreshAll(this);
         MonthWidget.refreshAll(this);
+        WeekWidget.refreshAll(this);
         // Android 15+ draws apps edge to edge: keep the page clear of the status and navigation bars.
         if (Build.VERSION.SDK_INT >= 30) {
             web.setOnApplyWindowInsetsListener((v, in) -> {

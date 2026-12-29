@@ -6,4 +6,6 @@
     <string name="date_widget_desc">التاريخ الهجري والميلادي لليوم</string>
     <string name="month_widget_name">تقويم الشهر</string>
     <string name="month_widget_desc">تقويم الشهر الحالي بالهجري والميلادي مع الإجازات</string>
+    <string name="week_widget_name">تقويم الأسبوع</string>
+    <string name="week_widget_desc">أيام الأسبوع بالهجري والميلادي مع الصلاة القادمة</string>
 </resources>

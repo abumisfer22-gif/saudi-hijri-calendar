@@ -12,6 +12,6 @@ public class AdhanReceiver extends BroadcastReceiver {
     public void onReceive(Context c, Intent in) {
         if (ACTION_FIRE.equals(in.getAction())) Adhan.notify(c, in);
         Adhan.schedule(c);
-        if (!ACTION_FIRE.equals(in.getAction())) { DateWidget.refreshAll(c); MonthWidget.refreshAll(c); }
+        if (!ACTION_FIRE.equals(in.getAction())) { DateWidget.refreshAll(c); MonthWidget.refreshAll(c); WeekWidget.refreshAll(c); }
     }
 }
