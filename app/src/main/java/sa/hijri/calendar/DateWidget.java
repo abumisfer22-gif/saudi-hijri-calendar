@@ -72,7 +72,7 @@ public class DateWidget extends AppWidgetProvider {
                 + " (" + (now.get(Calendar.MONTH) + 1) + ") " + now.get(Calendar.YEAR) + "م");
         Intent open = new Intent(ctx, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         v.setOnClickPendingIntent(R.id.d_root,
-                PendingIntent.getActivity(ctx, 4, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                TapActivity.pi(ctx, TapActivity.MAIN, 4));
         return v;
     }
 }

@@ -23,6 +23,13 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".TapActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
+            android:noHistory="true" />
+        <activity
             android:name=".PrayerPopup"
             android:exported="false"
             android:theme="@style/PopupTheme"

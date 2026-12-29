@@ -196,9 +196,7 @@ public class MonthWidget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.m_prev, self(ctx, ACT_PREV, 10));
         v.setOnClickPendingIntent(R.id.m_next, self(ctx, ACT_NEXT, 11));
         v.setOnClickPendingIntent(R.id.m_mode, self(ctx, ACT_MODE, 12));
-        PendingIntent open = PendingIntent.getActivity(ctx, 13,
-                new Intent(ctx, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent open = TapActivity.pi(ctx, TapActivity.MAIN, 13);
         v.setOnClickPendingIntent(R.id.m_head, open);
         v.setOnClickPendingIntent(R.id.m_grid, open);
 
@@ -263,9 +261,7 @@ public class MonthWidget extends AppWidgetProvider {
         v.setChronometer(R.id.m_left, SystemClock.elapsedRealtime() + Math.max(0, pi.nextMs - nowMs), null, true);
         v.setProgressBar(R.id.m_bar, 1000, (int) Math.max(0, Math.min(1000,
                 (nowMs - pi.prevMs) * 1000 / Math.max(1, pi.nextMs - pi.prevMs))), false);
-        PendingIntent popup = PendingIntent.getActivity(ctx, 14,
-                new Intent(ctx, PrayerPopup.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent popup = TapActivity.pi(ctx, TapActivity.POPUP, 14);
         v.setOnClickPendingIntent(R.id.m_pr, popup);
 
     }

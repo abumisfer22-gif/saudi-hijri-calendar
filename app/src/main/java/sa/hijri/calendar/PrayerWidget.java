@@ -74,7 +74,7 @@ public class PrayerWidget extends AppWidgetProvider {
 
         Intent open = new Intent(ctx, PrayerPopup.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         v.setOnClickPendingIntent(R.id.w_root,
-                PendingIntent.getActivity(ctx, 1, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+                TapActivity.pi(ctx, TapActivity.POPUP, 1));
         return v;
     }
 }

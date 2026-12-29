@@ -126,9 +126,7 @@ public class WeekWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.m_sub, sub);
         v.setOnClickPendingIntent(R.id.m_prev, self(ctx, ACT_PREV, 20));
         v.setOnClickPendingIntent(R.id.m_next, self(ctx, ACT_NEXT, 21));
-        PendingIntent open = PendingIntent.getActivity(ctx, 22,
-                new Intent(ctx, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        PendingIntent open = TapActivity.pi(ctx, TapActivity.MAIN, 22);
         v.setOnClickPendingIntent(R.id.m_head, open);
         v.setOnClickPendingIntent(R.id.k_row, open);
         MonthWidget.prayerLine(ctx, v);
