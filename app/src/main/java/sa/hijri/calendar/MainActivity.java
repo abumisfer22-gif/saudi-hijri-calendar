@@ -87,7 +87,15 @@ public class MainActivity extends Activity {
             public String getAdhan() {
                 Context c = getApplicationContext();
                 return "{\"on\":" + Adhan.on(c) + ",\"mask\":" + Adhan.mask(c) + ",\"pre\":" + Adhan.pre(c)
-                        + ",\"perm\":" + Adhan.canNotify(c) + ",\"exact\":" + canExact() + ",\"suh\":" + Adhan.suhoor(c) + "}";
+                        + ",\"perm\":" + Adhan.canNotify(c) + ",\"exact\":" + canExact() + ",\"suh\":" + Adhan.suhoor(c) + ",\"lock\":" + LockNote.on(c) + "}";
+            }
+            @JavascriptInterface
+            public void setLock(boolean on) {
+                LockNote.set(getApplicationContext(), on);
+                if (on && Build.VERSION.SDK_INT >= 33
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF));
+                }
             }
             @JavascriptInterface
             public void setSuhoor(int min) {
@@ -182,6 +190,7 @@ public class MainActivity extends Activity {
                 MonthWidget.refreshAll(getApplicationContext());
                 WeekWidget.refreshAll(getApplicationContext());
                 Adhan.schedule(getApplicationContext());
+                LockNote.update(getApplicationContext());
             }
         }, "AndroidApp");
 
@@ -216,7 +225,7 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] perms, int[] results) {
         super.onRequestPermissionsResult(code, perms, results);
-        if (code == REQ_NOTIF) web.evaluateJavascript("window.adhanUI&&adhanUI()", null);
+        if (code == REQ_NOTIF) { LockNote.update(this); web.evaluateJavascript("window.adhanUI&&adhanUI()", null); }
         if (code == REQ_LOCATION && geoCallback != null) {
             geoCallback.invoke(geoOrigin, hasLocation(), false);
             geoCallback = null;
@@ -228,6 +237,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         Adhan.schedule(this); // picks up an exact-alarm permission granted in settings
+        LockNote.update(this);
         if (web != null) web.evaluateJavascript("window.adhanUI&&adhanUI()", null);
     }
 
