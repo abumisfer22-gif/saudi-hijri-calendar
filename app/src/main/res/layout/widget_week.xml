@@ -26,11 +26,11 @@
             android:layout_marginStart="6dp" android:orientation="horizontal" android:layoutDirection="rtl" android:gravity="bottom">
             <TextClock android:id="@+id/m_clock" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:format12Hour="h:mm" android:format24Hour="H:mm"
-                android:textColor="#F0C75E" android:textSize="22dp" android:textStyle="bold" android:maxLines="1"
+                android:textColor="#F0C75E" android:textSize="30dp" android:textStyle="bold" android:maxLines="1"
                 android:includeFontPadding="false" />
             <TextClock android:id="@+id/m_ampm" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginStart="3dp" android:layout_marginBottom="2dp" android:format12Hour="a" android:format24Hour=""
-                android:textColor="#E2C27A" android:textSize="11dp" android:textStyle="bold" android:maxLines="1"
+                android:textColor="#E2C27A" android:textSize="13dp" android:textStyle="bold" android:maxLines="1"
                 android:includeFontPadding="false" />
         </LinearLayout>
         <ImageView android:id="@+id/m_prev" android:layout_width="26dp" android:layout_height="26dp"
