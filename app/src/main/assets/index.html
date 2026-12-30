@@ -482,6 +482,38 @@ details,#miss{font-size:13.5px}#cr{font-size:12.5px}
 #ram .rt span{display:block;font-size:11.5px;color:#cdd3f0}#ram .rt b{font-size:16px;display:inline-block}
 #suhRow{margin-top:8px}
 @media(max-width:360px){.cic{display:none}#next,#nextS{grid-template-columns:1fr}}
+
+/* Cream & gold day theme */
+html.cream{--card:#fbf6ea;--line:#e4d3a6;--gs:#efe4c6;--mute:#7d6c4a;--ink:#1f2a1c}
+html.cream #app{background:#fbf6ea;border:2px solid #d4b46a;box-shadow:0 0 0 3px #0c4a30,0 0 0 4px #c9a24a66,0 24px 60px #00000055}
+html.cream header{border-bottom:2px solid #c9a24a!important;overflow:hidden}
+html.cream header::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 140' preserveAspectRatio='none'%3E%3Cpath d='M6 140V62Q6 34 50 34H150Q185 34 200 6Q215 34 250 34H350Q394 34 394 62V140' fill='none' stroke='%23d8b157' stroke-width='2.2' stroke-opacity='.75'/%3E%3Cpath d='M16 140V66Q16 44 54 44H155Q188 44 200 22Q212 44 245 44H346Q384 44 384 66V140' fill='none' stroke='%23d8b157' stroke-width='1' stroke-opacity='.4'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+html.cream header>*{position:relative;z-index:1}
+html.cream #th{position:absolute!important;background:none!important;border:0!important;box-shadow:none!important;width:64px!important;height:64px!important}
+html.cream #th svg{width:44px!important;height:44px!important;fill:#e9c56a!important;stroke:#e9c56a!important;filter:drop-shadow(0 0 8px #f3cf7299)}
+html.cream #th::after{content:"✦";position:absolute;top:8px;left:44px;color:#f3d685;font-size:13px;text-shadow:0 0 6px #f3cf72}
+html.cream header .tdy{white-space:nowrap;width:auto!important;max-width:none!important;overflow:visible!important;padding-inline:14px!important;background:#fbf1d6!important;color:#5b4314!important;border:1.5px solid #d8b157!important}
+html.cream #next,html.cream #nextS{background:linear-gradient(180deg,#fffaf0,#f6ecd2)!important;border:1.5px solid #dcc07e!important;box-shadow:inset 0 1px 0 #fff,0 3px 8px #8a6a2022!important}
+html.cream #mt{color:#4a3510}
+html.cream .ic,html.cream #today{background:linear-gradient(180deg,#fffaf0,#f3e6c4)!important;border:1.5px solid #d8bb76!important;color:#6b4e12!important;box-shadow:inset 0 1px 0 #fff,0 3px 6px #8a6a2030!important}
+html.cream header .ic{color:#e9c56a!important}
+html.cream .seg{background:#efe4c6!important;border:1.5px solid #dcc07e!important}
+html.cream .seg button{color:#5b4a2a}
+html.cream .seg button[aria-pressed=true]{background:linear-gradient(180deg,#fdf3d8,#f0d898)!important;color:#6b4a0e!important;border:1px solid #d8b157!important;box-shadow:inset 0 1px 0 #fff,0 2px 6px #8a6a2040!important}
+html.cream .c{background:linear-gradient(180deg,#fffdf7,#f7efdc)!important;border:1.5px solid #e2cd97!important;box-shadow:inset 0 1px 0 #fff,0 2px 5px #8a6a2022!important}
+html.cream .c .b{color:#8a7650}
+html.cream .c.now{background:linear-gradient(180deg,#efc25e,#c98d22)!important;border:2px solid #f6dc8e!important;box-shadow:0 0 0 2px #d6a23e66,0 6px 14px #b0761a55!important}
+html.cream .c.now::before,html.cream .c.now::after{content:"";position:absolute;top:50%;width:7px;height:7px;background:#f3d27c;transform:translateY(-50%) rotate(45deg);box-shadow:0 0 6px #f3d27c}
+html.cream .c.now::before{left:-5px}html.cream .c.now::after{right:-5px}
+html.cream .c.now .b{color:#fff7e0}
+html.cream .c .tg0{background:linear-gradient(180deg,#c99430,#a8741a)!important;border:1px solid #f3d27c}
+html.cream #det{background:#fdf9ef!important;border:1.5px solid #dcc07e!important;box-shadow:inset 0 0 0 5px #fdf9ef,inset 0 0 0 6px #ecdcb2,0 4px 12px #8a6a2022!important}
+html.cream #det button{background:radial-gradient(circle at 40% 30%,#fbecc0,#e8c97a)!important;border:1.5px solid #d4b062!important;color:#6b4e12!important}
+html.cream .dot{border-radius:50%!important;box-shadow:inset -1px -1px 2px #0004,inset 1px 1px 2px #fff8}
+html.cream nav{background:linear-gradient(180deg,#0e4d31,#083521)!important;border-top:2px solid #c9a24a!important}
+html.cream nav button{color:#cfe1d5!important}
+html.cream nav button[aria-selected=true]{color:#f0c75e!important;background:none!important}
+html.cream nav button[aria-selected=true]::before{background:#f0c75e!important}
 </style>
 </head>
 <body>
@@ -1013,6 +1045,7 @@ const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='d
 const setTheme=m=>{document.documentElement.dataset.theme=m;$('th').setAttribute('aria-label',m==='dark'?'الوضع النهاري':'الوضع الليلي');const mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=m==='dark'?'#06150e':'#0c4a30'};
 try{const m=localStorage.getItem('theme');if(m==='dark'||m==='light')setTheme(m)}catch{}
 $('th').onclick=()=>{const m=isDark()?'light':'dark';setTheme(m);try{localStorage.setItem('theme',m)}catch{}};
+const cream=()=>document.documentElement.classList.toggle('cream',!isDark());cream();$('th').addEventListener('click',cream);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',cream);
 const start=d=>{const nx=hero();if(d&&d.sel)S={...S,...d};else if(nx)S.yr=gP(nx.s).y;fillConv(S.sel);out(S.sel);grid();hol();det();tab(S.tab);initDb()};
 const AA=window.AndroidApp;
 function adhanUI(){if(!AA||!AA.getAdhan){$('adhOn').disabled=true;$('adhB').hidden=true;$('adhS').textContent='يعمل في تطبيق الجوال فقط';return}let st;try{st=JSON.parse(AA.getAdhan())}catch{return}
