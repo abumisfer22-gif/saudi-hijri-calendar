@@ -22,6 +22,10 @@
                 android:textColor="#E2C27A" android:textSize="10dp" android:maxLines="1" android:layout_marginTop="2dp"
                 android:includeFontPadding="false" />
         </LinearLayout>
+        <TextClock android:id="@+id/m_clock" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginStart="6dp" android:format12Hour="h:mm a" android:format24Hour="H:mm"
+            android:textColor="#F0C75E" android:textSize="16dp" android:textStyle="bold" android:maxLines="1"
+            android:includeFontPadding="false" />
         <ImageView android:id="@+id/m_prev" android:layout_width="26dp" android:layout_height="26dp"
             android:layout_marginStart="6dp" android:padding="5dp" android:background="@drawable/k_btn"
             android:src="@drawable/ic_chev_r" android:contentDescription="السابق" />
